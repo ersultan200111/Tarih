@@ -1,0 +1,1935 @@
+<html lang="kk"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BilimTest — Тест Платформасы</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&amp;family=Nunito:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e1a;--surface:#111827;--card:#1a2236;--border:#2a3550;--accent:#f59e0b;--accent2:#3b82f6;--green:#10b981;--red:#ef4444;--orange:#f97316;--text:#e2e8f0;--muted:#64748b;--radius:14px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 20% 20%,rgba(245,158,11,.08) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(59,130,246,.08) 0%,transparent 50%);}
+/* TOP NAV - desktop */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:rgba(17,24,39,.98);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px);}
+.logo{font-family:'Unbounded',sans-serif;font-size:1.2rem;font-weight:800;color:var(--accent);}
+.logo span{color:var(--accent2);}
+.nav-tabs{display:flex;gap:6px;}
+.nav-tab{padding:10px 20px;border-radius:10px;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:.95rem;background:transparent;color:var(--muted);transition:all .2s;}
+.nav-tab:hover{color:var(--text);background:var(--card);}
+.nav-tab.active{background:var(--accent);color:#000;}
+/* BOTTOM NAV - mobile */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(17,24,39,.98);border-top:1px solid var(--border);backdrop-filter:blur(12px);padding:6px 0 env(safe-area-inset-bottom,6px);}
+.bottom-nav-inner{display:flex;justify-content:space-around;align-items:center;}
+.bnav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 16px;border:none;background:transparent;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:600;font-size:.7rem;color:var(--muted);transition:all .2s;border-radius:10px;min-width:64px;}
+.bnav-btn .bicon{font-size:1.4rem;line-height:1;}
+.bnav-btn:hover{color:var(--text);}
+.bnav-btn.active{color:var(--accent);}
+@media(max-width:700px){
+  .nav .nav-tabs{display:none;}
+  .bottom-nav{display:block;}
+  .page{padding:12px;padding-bottom:90px;}
+}
+.page{display:none;padding:24px;max-width:920px;margin:0 auto;animation:fadeIn .3s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-family:'Unbounded',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:8px;}
+h2{font-family:'Unbounded',sans-serif;font-size:1rem;font-weight:700;margin-bottom:12px;}
+.subtitle{color:var(--muted);margin-bottom:20px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px;}
+.form-group{margin-bottom:13px;}
+label{display:block;font-weight:600;font-size:.78rem;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;}
+input,textarea,select{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:'Nunito',sans-serif;font-size:.95rem;outline:none;transition:border .2s;}
+input:focus,textarea:focus,select:focus{border-color:var(--accent2);}
+textarea{resize:vertical;min-height:100px;}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:10px;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:.9rem;transition:all .2s;}
+.btn-primary{background:var(--accent);color:#000;}
+.btn-primary:hover{background:#e08b00;transform:translateY(-1px);}
+.btn-blue{background:var(--accent2);color:#fff;}
+.btn-blue:hover{background:#2563eb;transform:translateY(-1px);}
+.btn-green{background:var(--green);color:#fff;}
+.btn-green:hover{background:#059669;}
+.btn-red{background:var(--red);color:#fff;}
+.btn-ghost{background:var(--surface);color:var(--text);border:1.5px solid var(--border);}
+.btn-ghost:hover{border-color:var(--accent2);color:var(--accent2);}
+.btn-purple{background:#7c3aed;color:#fff;}
+.btn-sm{padding:6px 12px;font-size:.8rem;}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+.class-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-bottom:12px;}
+.class-btn{padding:11px 4px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-weight:700;font-size:.9rem;font-family:'Nunito',sans-serif;transition:all .2s;text-align:center;}
+.class-btn:hover{border-color:var(--accent2);color:var(--accent2);}
+.class-btn.selected{background:var(--accent);color:#000;border-color:var(--accent);}
+.q-timer-wrap{display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+.circular-timer{position:relative;width:110px;height:110px;}
+.circular-timer svg{transform:rotate(-90deg);}
+.ct-bg{fill:none;stroke:var(--border);stroke-width:9;}
+.ct-fill{fill:none;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .95s linear,stroke .3s;}
+.ct-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ct-seconds{font-family:'Unbounded',sans-serif;font-size:1.75rem;font-weight:800;line-height:1;color:var(--accent);}
+.ct-label{font-size:.6rem;color:var(--muted);text-transform:uppercase;margin-top:3px;}
+.ct-seconds.warning{color:var(--red);animation:pulse .5s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.test-topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:11px 16px;margin-bottom:14px;}
+.topbar-item{display:flex;flex-direction:column;align-items:center;}
+.topbar-val{font-family:'Unbounded',sans-serif;font-size:1rem;font-weight:800;color:var(--accent2);}
+.topbar-elapsed{font-family:'Unbounded',sans-serif;font-size:1rem;font-weight:800;color:var(--text);}
+.topbar-lbl{font-size:.65rem;color:var(--muted);text-transform:uppercase;}
+.question-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:12px;}
+.q-num{font-size:.76rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px;}
+.q-text{font-size:1.05rem;font-weight:600;line-height:1.6;margin-bottom:16px;}
+.options{display:grid;gap:8px;}
+.option{display:flex;align-items:center;gap:12px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;cursor:pointer;transition:all .2s;font-weight:500;}
+.option:hover{border-color:var(--accent2);background:rgba(59,130,246,.08);}
+.option.selected{border-color:var(--accent);background:rgba(245,158,11,.1);}
+.option.correct{border-color:var(--green);background:rgba(16,185,129,.1);}
+.option.wrong{border-color:var(--red);background:rgba(239,68,68,.1);}
+.opt-letter{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.78rem;background:var(--border);flex-shrink:0;}
+.option.selected .opt-letter{background:var(--accent);color:#000;}
+.option.correct .opt-letter{background:var(--green);color:#fff;}
+.option.wrong .opt-letter{background:var(--red);color:#fff;}
+.timeout-flash{position:fixed;inset:0;z-index:200;background:rgba(239,68,68,.2);pointer-events:none;animation:flashRed .45s ease;}
+@keyframes flashRed{0%{opacity:0}35%{opacity:1}100%{opacity:0}}
+.title-overlay{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);animation:fadeIn .4s ease;}
+.title-box{text-align:center;padding:40px 32px;max-width:500px;width:90%;}
+.title-crown{font-size:5rem;margin-bottom:10px;animation:bounceIn .6s ease;}
+@keyframes bounceIn{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.title-name{font-family:'Unbounded',sans-serif;font-size:1.4rem;font-weight:800;color:#fff;margin-bottom:8px;}
+.title-rank-badge{font-family:'Unbounded',sans-serif;font-size:.9rem;font-weight:700;padding:6px 16px;border-radius:99px;display:inline-block;margin-bottom:14px;}
+.title-text{font-family:'Unbounded',sans-serif;font-size:1.15rem;font-weight:800;background:linear-gradient(135deg,var(--accent),#fff,var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.5;margin-bottom:16px;}
+.title-stars{font-size:1.6rem;letter-spacing:4px;margin-bottom:14px;}
+.title-meta{color:var(--muted);font-size:.9rem;margin-bottom:22px;}
+.leaderboard{display:grid;gap:8px;}
+.lb-row{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:12px 16px;transition:all .2s;}
+.lb-row:hover{transform:translateX(3px);}
+.lb-row.rank-1{border-color:var(--accent);background:rgba(245,158,11,.07);}
+.lb-row.rank-2{border-color:#94a3b8;background:rgba(148,163,184,.05);}
+.lb-row.rank-3{border-color:#cd7c2f;background:rgba(205,124,47,.05);}
+.rank-badge{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-weight:800;font-size:.8rem;flex-shrink:0;}
+.rank-1 .rank-badge{background:var(--accent);color:#000;}
+.rank-2 .rank-badge{background:#94a3b8;color:#000;}
+.rank-3 .rank-badge{background:#cd7c2f;color:#fff;}
+.lb-row:not(.rank-1):not(.rank-2):not(.rank-3) .rank-badge{background:var(--border);color:var(--muted);}
+.lb-title-small{font-size:.68rem;color:var(--accent);font-weight:700;}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px;}
+.stat-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center;}
+.stat-val{font-family:'Unbounded',sans-serif;font-size:1.8rem;font-weight:800;}
+.stat-label{color:var(--muted);font-size:.78rem;margin-top:3px;}
+.atab{padding:7px 13px;border-radius:8px;border:1.5px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;font-weight:700;font-size:.82rem;font-family:'Nunito',sans-serif;transition:all .2s;}
+.atab:hover{color:var(--text);border-color:var(--accent2);}
+.atab.active{background:var(--accent);color:#000;border-color:var(--accent);}
+.sync-box{background:rgba(16,185,129,.07);border:1.5px solid rgba(16,185,129,.25);border-radius:12px;padding:16px 20px;margin-bottom:16px;}
+.sync-box h3{font-family:'Unbounded',sans-serif;font-size:.9rem;color:var(--green);margin-bottom:8px;}
+.info-box{background:rgba(59,130,246,.07);border:1.5px solid rgba(59,130,246,.25);border-radius:12px;padding:14px 18px;margin-bottom:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.info-val{font-family:'Unbounded',sans-serif;font-size:1.8rem;font-weight:800;color:var(--accent2);}
+.info-desc{color:var(--muted);font-size:.82rem;}
+.q-list-item{display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px;}
+.q-idx{font-family:'Unbounded',sans-serif;font-size:.76rem;color:var(--accent);width:24px;flex-shrink:0;}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:.72rem;font-weight:700;}
+.badge-green{background:rgba(16,185,129,.15);color:var(--green);}
+.badge-red{background:rgba(239,68,68,.15);color:var(--red);}
+.badge-yellow{background:rgba(245,158,11,.15);color:var(--accent);}
+.badge-blue{background:rgba(59,130,246,.15);color:var(--accent2);}
+.result-header{text-align:center;padding:22px 0;}
+.result-score{font-family:'Unbounded',sans-serif;font-size:3rem;font-weight:800;color:var(--accent);}
+#toast{position:fixed;bottom:20px;right:20px;z-index:9999;color:#fff;padding:11px 18px;border-radius:12px;font-weight:700;transform:translateY(80px);opacity:0;transition:all .3s;pointer-events:none;max-width:280px;}
+#toast.show{transform:translateY(0);opacity:1;}
+/* CONFIRM MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:800;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);}
+.modal-box{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:28px 24px;max-width:340px;width:90%;text-align:center;}
+.modal-box h3{font-family:'Unbounded',sans-serif;font-size:1rem;font-weight:700;margin-bottom:10px;}
+.modal-box p{color:var(--muted);font-size:.9rem;margin-bottom:20px;line-height:1.5;}
+.modal-btns{display:flex;gap:10px;justify-content:center;}
+
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+@media(max-width:700px){.stats-grid{grid-template-columns:1fr 1fr;}.class-grid{grid-template-columns:repeat(4,1fr);}h1{font-size:1.2rem;}}
+
+/* ACCOUNT */
+.account-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-weight:800;font-size:1.5rem;color:#000;flex-shrink:0;}
+.my-result-row{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:8px;}
+.my-result-row.best{border-color:var(--accent);}
+.lb-tabs{display:flex;gap:6px;margin-bottom:16px;}
+.lb-tab{flex:1;padding:11px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;font-weight:700;font-size:.9rem;font-family:'Nunito',sans-serif;transition:all .2s;text-align:center;}
+.lb-tab.active{background:var(--accent);color:#000;border-color:var(--accent);}
+.lb-tab:hover:not(.active){border-color:var(--accent2);color:var(--text);}
+.my-lb-highlight{border-color:var(--accent2)!important;background:rgba(59,130,246,.08)!important;}
+</style>
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="logo">Bilim<span>Test</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab" id="nt-home" onclick="showPage('home')">🏠 Басты бет</button>
+    <button class="nav-tab" id="nt-student" onclick="showPage('student')">📝 Тест тапсыру</button>
+    <button class="nav-tab" id="nt-myresults" onclick="showPage('myresults')">📊 Менің нәтижем</button>
+    <button class="nav-tab" id="nt-leaderboard" onclick="showPage('leaderboard')">🏆 Рейтинг</button>
+    <button class="nav-tab active" id="nt-admin" onclick="showPage('admin')">⚙️ Админ</button>
+  </div>
+</nav>
+
+<!-- BOTTOM NAV (mobile) -->
+<div class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button class="bnav-btn" id="bn-home" onclick="showPage('home')">
+      <span class="bicon">🏠</span>Басты
+    </button>
+    <button class="bnav-btn" id="bn-student" onclick="showPage('student')">
+      <span class="bicon">📝</span>Тест
+    </button>
+    <button class="bnav-btn" id="bn-myresults" onclick="showPage('myresults')">
+      <span class="bicon">📊</span>Менікі
+    </button>
+    <button class="bnav-btn" id="bn-leaderboard" onclick="showPage('leaderboard')">
+      <span class="bicon">🏆</span>Рейтинг
+    </button>
+    <button class="bnav-btn active" id="bn-admin" onclick="showPage('admin')">
+      <span class="bicon">⚙️</span>Админ
+    </button>
+  </div>
+</div>
+
+<!-- HOME -->
+<div class="page" id="page-home">
+  <div style="text-align:center;padding:32px 0 22px">
+    <div style="font-size:3rem;margin-bottom:10px">🎓</div>
+    <h1>BilimTest Платформасы</h1>
+    <p class="subtitle" style="max-width:440px;margin:0 auto 24px">5–11 сыныптарға арналған онлайн тест жүйесі</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="showPage('student')">📝 Тестке кіру</button>
+      <button class="btn btn-blue" onclick="showPage('leaderboard')">🏆 Рейтинг</button>
+    </div>
+  </div>
+  <div id="class-q-overview" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px">
+    <div style="background:var(--card);border:1.5px solid var(--accent2);border-radius:10px;padding:12px;text-align:center">
+      <div style="font-family:'Unbounded',sans-serif;font-size:1.5rem;font-weight:800;color:var(--accent2)">10</div>
+      <div style="font-size:.76rem;color:var(--muted)">5-сынып</div>
+    </div>
+    <div style="background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:12px;text-align:center">
+      <div style="font-family:'Unbounded',sans-serif;font-size:1.5rem;font-weight:800;color:var(--muted)">0</div>
+      <div style="font-size:.76rem;color:var(--muted)">6-сынып</div>
+    </div>
+    <div style="background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:12px;text-align:center">
+      <div style="font-family:'Unbounded',sans-serif;font-size:1.5rem;font-weight:800;color:var(--muted)">0</div>
+      <div style="font-size:.76rem;color:var(--muted)">7-сынып</div>
+    </div>
+    <div style="background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:12px;text-align:center">
+      <div style="font-family:'Unbounded',sans-serif;font-size:1.5rem;font-weight:800;color:var(--muted)">0</div>
+      <div style="font-size:.76rem;color:var(--muted)">8-сынып</div>
+    </div>
+    <div style="background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:12px;text-align:center">
+      <div style="font-family:'Unbounded',sans-serif;font-size:1.5rem;font-weight:800;color:var(--muted)">0</div>
+      <div style="font-size:.76rem;color:var(--muted)">9-сынып</div>
+    </div>
+    <div style="background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:12px;text-align:center">
+      <div style="font-family:'Unbounded',sans-serif;font-size:1.5rem;font-weight:800;color:var(--muted)">0</div>
+      <div style="font-size:.76rem;color:var(--muted)">10-сынып</div>
+    </div>
+    <div style="background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:12px;text-align:center">
+      <div style="font-family:'Unbounded',sans-serif;font-size:1.5rem;font-weight:800;color:var(--muted)">0</div>
+      <div style="font-size:.76rem;color:var(--muted)">11-сынып</div>
+    </div></div>
+  <div class="card" id="recent-wrap" style="display: block;">
+    <h2>⏱ Соңғы нәтижелер</h2>
+    <div id="recent-results"><div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)">
+        <span style="font-weight:600">Адам Адам <span class="badge badge-blue">5-сынып</span></span>
+        <span class="badge badge-yellow">14/30 (47%)</span>
+      </div></div>
+  </div>
+</div>
+
+<!-- STUDENT -->
+<div class="page" id="page-student">
+  <div id="reg-form">
+    <h1>📝 Тестке кіру</h1>
+
+    <!-- NOT LOGGED IN PROMPT -->
+    <div id="s-login-prompt" style="display:none;background:rgba(245,158,11,.08);border:1.5px solid rgba(245,158,11,.3);border-radius:12px;padding:14px 18px;margin-bottom:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <div style="font-size:1.5rem">🔐</div>
+      <div style="flex:1">
+        <div style="font-weight:700;font-size:.9rem">Аккаунтыңызға кіріңіз</div>
+        <div style="font-size:.8rem;color:var(--muted)">Нәтижелеріңіз жеке аккаунтқа сақталады</div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="showPage('myresults')">Кіру</button>
+    </div>
+
+    <div id="s-account-hint" style="display:none;background:rgba(59,130,246,.08);border:1.5px solid rgba(59,130,246,.25);border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:.85rem;color:var(--accent2)"></div>
+
+    <div class="card">
+      <div class="form-group"><label>Аты</label><input type="text" id="s-first" placeholder="Мысалы: Айбек"></div>
+      <div class="form-group"><label>Тегі</label><input type="text" id="s-last" placeholder="Мысалы: Сейткали"></div>
+      <div class="form-group">
+        <label>Сынып таңдаңыз</label>
+        <div class="class-grid">
+          <button class="class-btn" onclick="selectClass(this,'5')">5</button>
+          <button class="class-btn" onclick="selectClass(this,'6')">6</button>
+          <button class="class-btn" onclick="selectClass(this,'7')">7</button>
+          <button class="class-btn" onclick="selectClass(this,'8')">8</button>
+          <button class="class-btn" onclick="selectClass(this,'9')">9</button>
+          <button class="class-btn" onclick="selectClass(this,'10')">10</button>
+          <button class="class-btn" onclick="selectClass(this,'11')">11</button>
+        </div>
+        <div id="cls-label" style="font-size:.85rem;color:var(--muted)">Сынып таңдалмаған</div>
+      </div>
+
+      <!-- SECTION SELECT (shown after class chosen) -->
+      <div id="s-section-wrap" style="display:none;margin-bottom:13px">
+        <label>Бөлім таңдаңыз</label>
+        <div id="s-section-list" style="display:grid;gap:7px;margin-top:6px"></div>
+      </div>
+
+      <div class="info-box">
+        <div style="font-size:1.8rem">⏱</div>
+        <div><div class="info-val" id="home-sec">20 сек</div><div class="info-desc">Әр сұраққа • Уақыт бітсе автоматты өтеді</div></div>
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="startTest()">🚀 Тестті бастау</button>
+    </div>
+  </div>
+
+  <div id="test-interface" style="display:none">
+    <div class="test-topbar">
+      <div class="topbar-item"><span class="topbar-val" id="tb-qnum">1/1</span><span class="topbar-lbl">Сұрақ</span></div>
+      <div class="topbar-item"><span class="topbar-val" id="tb-ans" style="color:var(--green)">0</span><span class="topbar-lbl">Жауапталды</span></div>
+      <div class="topbar-item"><span class="topbar-elapsed" id="tb-el">0:00</span><span class="topbar-lbl">Өткен уақыт</span></div>
+      <div class="topbar-item"><span class="topbar-val" id="tb-left" style="color:var(--muted)">0</span><span class="topbar-lbl">Қалды</span></div>
+    </div>
+    <div class="q-timer-wrap">
+      <div class="circular-timer">
+        <svg width="110" height="110" viewBox="0 0 110 110">
+          <circle class="ct-bg" cx="55" cy="55" r="46"></circle>
+          <circle class="ct-fill" id="ct-arc" cx="55" cy="55" r="46" stroke="var(--accent)" stroke-dasharray="289" stroke-dashoffset="0"></circle>
+        </svg>
+        <div class="ct-text"><div class="ct-seconds" id="ct-sec">30</div><div class="ct-label">секунд</div></div>
+      </div>
+    </div>
+    <div id="q-nav" style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;justify-content:center"></div>
+    <div id="q-area"></div>
+    <div style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:4px">
+      <button class="btn btn-ghost" id="btn-prev" onclick="changeQ(-1)">← Алдыңғы</button>
+      <button class="btn btn-primary" id="btn-next" onclick="changeQ(1)">Келесі →</button>
+      <button class="btn btn-green" id="btn-submit" onclick="submitTest()" style="display:none">✅ Тапсыру</button>
+    </div>
+  </div>
+
+  <div id="test-result" style="display:none">
+    <div class="result-header">
+      <div style="font-size:2.8rem" id="res-emoji">🎉</div>
+      <div class="result-score" id="res-score">0</div>
+      <div style="color:var(--muted);font-size:1rem" id="res-total"></div>
+      <div style="margin-top:6px;color:var(--muted)" id="res-time"></div>
+      <div style="margin-top:4px;font-size:.95rem;font-weight:700;margin-bottom:18px" id="res-rank"></div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px">
+      <button class="btn btn-primary" onclick="showPage('leaderboard')">🏆 Рейтингті көру</button>
+      <button class="btn btn-ghost" onclick="resetStudent()">🔄 Қайта тапсыру</button>
+    </div>
+    <h2>📋 Жауаптар шолу</h2>
+    <div id="review-area"></div>
+  </div>
+</div>
+
+<!-- LEADERBOARD -->
+<div class="page" id="page-leaderboard">
+  <h1>🏆 Рейтинг кестесі</h1>
+  <!-- Two tabs -->
+  <div class="lb-tabs">
+    <button class="lb-tab active" id="lbt-global" onclick="switchLbTab('global',this)">🌍 Жалпы рейтинг</button>
+    <button class="lb-tab" id="lbt-my" onclick="switchLbTab('my',this)">👤 Менің орным</button>
+  </div>
+
+  <!-- GLOBAL TAB -->
+  <div id="lb-global-panel">
+    <p style="color:var(--muted);font-size:.82rem;margin-bottom:10px">Әр оқушының ең жақсы нәтижесі ғана көрсетіледі</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px" id="lb-filter-bar">
+      <button class="atab active" onclick="filterLB('all',this)">Барлығы</button>
+      <button class="atab" onclick="filterLB('5',this)">5</button>
+      <button class="atab" onclick="filterLB('6',this)">6</button>
+      <button class="atab" onclick="filterLB('7',this)">7</button>
+      <button class="atab" onclick="filterLB('8',this)">8</button>
+      <button class="atab" onclick="filterLB('9',this)">9</button>
+      <button class="atab" onclick="filterLB('10',this)">10</button>
+      <button class="atab" onclick="filterLB('11',this)">11</button>
+    </div>
+    <div id="lb-container"><div style="text-align:center;padding:48px;color:var(--muted)"><div style="font-size:3rem">🏆</div><br>Нәтиже жоқ</div></div>
+  </div>
+
+  <!-- MY RANK TAB -->
+  <div id="lb-my-panel" style="display:none">
+    <div id="lb-my-login-prompt" style="display:none">
+      <div class="card" style="text-align:center;padding:32px">
+        <div style="font-size:3rem;margin-bottom:12px">🔐</div>
+        <h2 style="margin-bottom:8px">Аккаунтқа кіріңіз</h2>
+        <p style="color:var(--muted);margin-bottom:16px">Жалпы рейтингтегі орныңызды көру үшін кіріңіз</p>
+        <button class="btn btn-primary" onclick="showPage('myresults')">Кіру / Тіркелу</button>
+      </div>
+    </div>
+    <div id="lb-my-content" style="display:none">
+      <div id="lb-my-rank-card" style="margin-bottom:16px"></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px" id="lb-my-filter-bar">
+        <button class="atab active" onclick="filterLBMy('all',this)">Барлығы</button>
+        <button class="atab" onclick="filterLBMy('5',this)">5</button>
+        <button class="atab" onclick="filterLBMy('6',this)">6</button>
+        <button class="atab" onclick="filterLBMy('7',this)">7</button>
+        <button class="atab" onclick="filterLBMy('8',this)">8</button>
+        <button class="atab" onclick="filterLBMy('9',this)">9</button>
+        <button class="atab" onclick="filterLBMy('10',this)">10</button>
+        <button class="atab" onclick="filterLBMy('11',this)">11</button>
+      </div>
+      <div id="lb-my-container"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MY RESULTS PAGE -->
+<div class="page" id="page-myresults">
+  <!-- NOT LOGGED IN -->
+  <div id="mr-guest" style="">
+    <h1>📊 Менің нәтижем</h1>
+    <p class="subtitle">Аккаунтыңызға кіріп, жеке нәтижелеріңізді бақылаңыз</p>
+
+    <!-- Login form -->
+    <div class="card" id="mr-login-card">
+      <h2>🔑 Кіру</h2>
+      <div class="form-group"><label>Аты-жөні</label><input type="text" id="mr-login-name" placeholder="Мысалы: Сейткали Айбек"></div>
+      <div class="form-group"><label>Пароль</label><input type="password" id="mr-login-pass" placeholder="Парольді енгізіңіз"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="mrLogin()">🚀 Кіру</button>
+        <button class="btn btn-ghost" onclick="toggleMrForm('reg')">📝 Тіркелу</button>
+      </div>
+      <div id="mr-login-err" style="margin-top:8px;font-size:.85rem;color:var(--red)"></div>
+    </div>
+
+    <!-- Register form -->
+    <div class="card" id="mr-reg-card" style="display:none">
+      <h2>📝 Жаңа аккаунт</h2>
+      <div class="form-group"><label>Аты</label><input type="text" id="mr-reg-first" placeholder="Мысалы: Айбек"></div>
+      <div class="form-group"><label>Тегі</label><input type="text" id="mr-reg-last" placeholder="Мысалы: Сейткали"></div>
+      <div class="form-group"><label>Пароль</label><input type="password" id="mr-reg-pass" placeholder="Кемінде 4 таңба"></div>
+      <div class="form-group"><label>Пароль қайталау</label><input type="password" id="mr-reg-pass2" placeholder="Парольді қайталаңыз"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-green" onclick="mrRegister()">✅ Тіркелу</button>
+        <button class="btn btn-ghost" onclick="toggleMrForm('login')">← Кіру</button>
+      </div>
+      <div id="mr-reg-err" style="margin-top:8px;font-size:.85rem;color:var(--red)"></div>
+    </div>
+  </div>
+
+  <!-- LOGGED IN -->
+  <div id="mr-loggedin" style="display:none">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap">
+      <div class="account-avatar" id="mr-avatar">А</div>
+      <div>
+        <h1 style="margin-bottom:4px" id="mr-username">Оқушы</h1>
+        <div style="color:var(--muted);font-size:.85rem" id="mr-usermeta"></div>
+      </div>
+      <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="mrLogout()">🚪 Шығу</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" style="margin-bottom:18px">
+      <div class="stat-card"><div class="stat-val" id="mr-stat-total" style="color:var(--accent2)">0</div><div class="stat-label">Тапсырылды</div></div>
+      <div class="stat-card"><div class="stat-val" id="mr-stat-best" style="color:var(--green)">0%</div><div class="stat-label">Ең жақсы</div></div>
+      <div class="stat-card"><div class="stat-val" id="mr-stat-avg" style="color:var(--accent)">0%</div><div class="stat-label">Орташа</div></div>
+    </div>
+
+    <!-- My global rank -->
+    <div class="card" id="mr-rank-card" style="margin-bottom:16px"></div>
+
+    <!-- History -->
+    <div class="card">
+      <h2>📋 Барлық тапсырулар тарихы</h2>
+      <div id="mr-history"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div class="page active" id="page-admin">
+  <div id="admin-login" style="max-width: 380px; margin: 0px auto; display: none;">
+    <h1>🔐 Админ кіру</h1>
+    <p class="subtitle">Тест басқару үшін логин мен паролді енгізіңіз</p>
+    <div class="card">
+      <div class="form-group"><label>Логин</label>
+        <input type="text" id="admin-user" placeholder="Логин енгізіңіз" onkeydown="if(event.key==='Enter')adminLogin()">
+      </div>
+      <div class="form-group"><label>Пароль</label>
+        <input type="password" id="admin-pass" placeholder="Парольді енгізіңіз" onkeydown="if(event.key==='Enter')adminLogin()">
+      </div>
+      <div id="admin-login-err" style="color:var(--red);font-size:.85rem;margin-bottom:8px;display:none">❌ Логин немесе пароль қате!</div>
+      <button class="btn btn-primary" style="width:100%" onclick="adminLogin()">🔑 Кіру</button>
+    </div>
+  </div>
+
+  <div id="admin-panel" style="display: block;">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:16px">
+      <div><h1>⚙️ Админ панелі</h1><p class="subtitle" style="margin:0">5–11 сынып тест жасау</p></div>
+      <button class="btn btn-ghost btn-sm" onclick="adminLogout()">🚪 Шығу</button>
+    </div>
+
+    <!-- EXPORT BOX -->
+    <div class="sync-box">
+      <h3>📤 Оқушыға беру — Экспорт</h3>
+      <p style="color:var(--muted);font-size:.85rem;margin-bottom:10px">
+        Тесттерді енгізгеннен кейін төмендегі батырманы басыңыз. <strong>Жаңа HTML файл жүктеледі</strong> — сол файлды оқушыларға беріңіз. Файл ашылғанда тесттер дайын тұрады.
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-green" onclick="exportStudentFile()">💾 Оқушы файлын жасау</button>
+        <span style="color:var(--muted);font-size:.82rem" id="export-count">Жалпы: 60 сұрақ</span>
+      </div>
+      <div id="export-status" style="margin-top:8px;font-size:.83rem"></div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="card">
+      <h2>⏱ Уақыт параметрлері</h2>
+      <div class="info-box">
+        <div style="font-size:1.8rem">🕐</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:baseline;gap:6px">
+            <div class="info-val" id="adm-sec-display">20 сек</div>
+            <span style="color:var(--muted);font-size:.82rem">/ сұрақ</span>
+          </div>
+          <div class="info-desc" id="adm-total-est">Жалпы болжам: 20 мин 0 сек (60 сұрақ)</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="form-group" style="margin:0"><label>Секунд / сұрақ</label><input type="number" id="adm-time" value="30" min="5" max="600" oninput="previewTimer()"></div>
+        <div class="form-group" style="margin:0"><label>Аралас сұрақтар</label>
+          <select id="adm-shuffle"><option value="1">Иә</option><option value="0">Жоқ</option></select></div>
+      </div>
+      <button class="btn btn-blue" style="margin-top:12px" onclick="saveSettings()">💾 Сақтау</button>
+    </div>
+
+    <!-- CLASS TABS + ADD -->
+    <div class="card">
+      <h2>📚 Сыныпқа тест қосу</h2>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px" id="adm-cls-tabs">
+        <button class="atab" onclick="setAdminClass('5',this)">5-сынып</button>
+        <button class="atab" onclick="setAdminClass('6',this)">6-сынып</button>
+        <button class="atab active" onclick="setAdminClass('7',this)">7-сынып</button>
+        <button class="atab" onclick="setAdminClass('8',this)">8-сынып</button>
+        <button class="atab" onclick="setAdminClass('9',this)">9-сынып</button>
+        <button class="atab" onclick="setAdminClass('10',this)">10-сынып</button>
+        <button class="atab" onclick="setAdminClass('11',this)">11-сынып</button>
+      </div>
+      <div style="background:var(--surface);border-radius:8px;padding:8px 14px;margin-bottom:14px;font-size:.85rem;color:var(--accent);font-weight:700">
+        ✏️ Енгізіліп жатқан: <span id="adm-cls-name">7</span>-сынып
+        <span id="adm-cls-count" style="color:var(--muted);margin-left:8px">(50 сұрақ)</span>
+      </div>
+
+      <!-- Ворд импорт -->
+      <h2>📄 Ворд мәтінін қою</h2>
+      <div style="background:var(--surface);border-radius:8px;padding:10px;font-size:.78rem;color:var(--muted);margin-bottom:10px;line-height:1.8;font-family:monospace">
+        1. Сұрақ мәтіні<br>A) Жауап 1&nbsp; B) Жауап 2&nbsp; C) Жауап 3&nbsp; D) Жауап 4<br>Жауап: A
+      </div>
+      <textarea id="import-text" placeholder="Ворд мәтінін осында қойыңыз..." style="min-height:120px"></textarea>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn btn-blue" onclick="parseImport()">📥 Импорттау</button>
+        <button class="btn btn-ghost btn-sm" onclick="loadSample()">📌 Үлгі</button>
+      </div>
+      <div id="import-status" style="margin-top:8px;font-size:.85rem"><span style="color:var(--green)">✅ 50 сұрақ 7-сыныпқа қосылды!</span></div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:16px 0">
+
+      <!-- SECTIONS MANAGER -->
+      <h2>📂 Бөлімдер</h2>
+      <p style="color:var(--muted);font-size:.82rem;margin-bottom:12px">Бөлім жасаңыз, сосын сұрақтарды сол бөлімге бекітіңіз. Оқушы бөлімді таңдап тапсырады.</p>
+
+      <!-- Existing sections -->
+      <div id="sections-list" style="margin-bottom:12px"><div style="display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:6px">
+      <div style="width:10px;height:36px;border-radius:4px;background:var(--accent);flex-shrink:0"></div>
+      <div style="flex:1">
+        <div style="font-weight:700;font-size:.9rem">Тарих</div>
+        <div style="font-size:.75rem;color:var(--muted)">50 сұрақ • ⏱ 50 сек/сұрақ • ~42 мин</div>
+      </div>
+      <button onclick="editSection('sec_1777527903290')" class="btn btn-ghost btn-sm">✏️</button>
+      <button onclick="delSection('sec_1777527903290')" class="btn btn-red btn-sm">✕</button>
+    </div></div>
+
+      <!-- Add new section -->
+      <div style="background:var(--surface);border:1.5px dashed var(--border);border-radius:10px;padding:14px;margin-bottom:4px">
+        <div style="font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">➕ Жаңа бөлім</div>
+        <div style="display:grid;grid-template-columns:1fr 80px;gap:8px;margin-bottom:8px">
+          <div class="form-group" style="margin:0"><label>Бөлім аты</label><input id="new-section-name" placeholder="Мысалы: 1-тоқсан"></div>
+          <div class="form-group" style="margin:0"><label>Сек/сұрақ</label><input type="number" id="new-section-sec" placeholder="30" min="5" max="300" value="30"></div>
+        </div>
+        <button class="btn btn-green btn-sm" onclick="addSection()">➕ Бөлім қосу</button>
+        <div id="section-add-err" style="margin-top:6px;font-size:.82rem;color:var(--red)"></div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:16px 0">
+
+      <!-- Manual add -->
+      <h2>✏️ Қолмен сұрақ қосу</h2>
+      <div class="form-group"><label>Сұрақ</label><textarea id="new-q" placeholder="Сұрақ мәтіні..."></textarea></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="form-group"><label>A</label><input id="opt-a" placeholder="A нұсқасы"></div>
+        <div class="form-group"><label>B</label><input id="opt-b" placeholder="B нұсқасы"></div>
+        <div class="form-group"><label>C</label><input id="opt-c" placeholder="C нұсқасы"></div>
+        <div class="form-group"><label>D</label><input id="opt-d" placeholder="D нұсқасы"></div>
+      </div>
+      <div class="form-group"><label>Дұрыс жауап</label>
+        <select id="correct-opt"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+      </div>
+      <button class="btn btn-green" onclick="addQuestion()">➕ Қосу</button>
+    </div>
+
+    <!-- Q List -->
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        <h2 style="margin:0"><span id="qlist-cls">7</span>-сынып сұрақтары (<span id="q-count">50</span>)</h2>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-ghost btn-sm" onclick="assignAllToSection()" id="bulk-assign-btn" style="display: inline-flex;">📂 Бәрін бөлімге</button>
+          <button id="clear-q-btn" class="btn btn-red btn-sm" onclick="clearClassQ()" data-confirm="0" style="">🗑 Тазалау</button>
+        </div>
+      </div>
+      <!-- Filter by section -->
+      <div id="qlist-filter" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px"><button class="atab " onclick="setQFilter('all',this)">Барлығы (50)</button><button class="atab active" onclick="setQFilter('none',this)" style="">📭 Бөлімсіз (0)</button><button class="atab " onclick="setQFilter('sec_1777527903290',this)">📂 Тарих (50)</button></div>
+      <div id="admin-q-list"></div>
+    </div>
+
+    <!-- All classes overview -->
+    <div class="card">
+      <h2>📊 Барлық сыныптар</h2>
+      <div id="cls-overview" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"><div style="background:var(--surface);border:1.5px solid var(--accent2);border-radius:10px;padding:12px;text-align:center;cursor:pointer" onclick="switchToClass('5')">
+      <div style="font-family:'Unbounded',sans-serif;font-size:1.4rem;font-weight:800;color:var(--accent2)">10</div>
+      <div style="font-size:.76rem;color:var(--muted)">5-сынып</div>
+    </div><div style="background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:12px;text-align:center;cursor:pointer" onclick="switchToClass('6')">
+      <div style="font-family:'Unbounded',sans-serif;font-size:1.4rem;font-weight:800;color:var(--muted)">0</div>
+      <div style="font-size:.76rem;color:var(--muted)">6-сынып</div>
+    </div><div style="background:var(--surface);border:1.5px solid var(--accent2);border-radius:10px;padding:12px;text-align:center;cursor:pointer" onclick="switchToClass('7')">
+      <div style="font-family:'Unbounded',sans-serif;font-size:1.4rem;font-weight:800;color:var(--accent2)">50</div>
+      <div style="font-size:.76rem;color:var(--muted)">7-сынып</div>
+    </div><div style="background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:12px;text-align:center;cursor:pointer" onclick="switchToClass('8')">
+      <div style="font-family:'Unbounded',sans-serif;font-size:1.4rem;font-weight:800;color:var(--muted)">0</div>
+      <div style="font-size:.76rem;color:var(--muted)">8-сынып</div>
+    </div><div style="background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:12px;text-align:center;cursor:pointer" onclick="switchToClass('9')">
+      <div style="font-family:'Unbounded',sans-serif;font-size:1.4rem;font-weight:800;color:var(--muted)">0</div>
+      <div style="font-size:.76rem;color:var(--muted)">9-сынып</div>
+    </div><div style="background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:12px;text-align:center;cursor:pointer" onclick="switchToClass('10')">
+      <div style="font-family:'Unbounded',sans-serif;font-size:1.4rem;font-weight:800;color:var(--muted)">0</div>
+      <div style="font-size:.76rem;color:var(--muted)">10-сынып</div>
+    </div><div style="background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:12px;text-align:center;cursor:pointer" onclick="switchToClass('11')">
+      <div style="font-family:'Unbounded',sans-serif;font-size:1.4rem;font-weight:800;color:var(--muted)">0</div>
+      <div style="font-size:.76rem;color:var(--muted)">11-сынып</div>
+    </div></div>
+    </div>
+
+    <!-- Results -->
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        <h2 style="margin:0">📈 Оқушылар нәтижелері</h2>
+        <button id="clear-res-btn" class="btn btn-ghost btn-sm" onclick="clearResults()">🗑 Тазалау</button>
+      </div>
+      <div id="admin-results"><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.83rem">
+    <thead><tr style="border-bottom:1.5px solid var(--border)">
+      <th style="padding:8px;text-align:left;color:var(--muted)">#</th>
+      <th style="padding:8px;text-align:left;color:var(--muted)">Аты-жөні</th>
+      <th style="padding:8px;text-align:center;color:var(--muted)">Сынып</th>
+      <th style="padding:8px;text-align:center;color:var(--muted)">Нәтиже</th>
+      <th style="padding:8px;text-align:center;color:var(--muted)">Уақыт</th>
+      <th style="padding:8px;text-align:center;color:var(--muted)">%</th>
+      <th style="padding:8px;text-align:center;color:var(--muted)">Өшіру</th>
+    </tr></thead>
+    <tbody><tr style="border-bottom:1px solid var(--border)">
+        <td style="padding:8px;font-weight:700">1</td>
+        <td style="padding:8px;font-weight:600">Адам Адам</td>
+        <td style="padding:8px;text-align:center"><span class="badge badge-blue">5</span></td>
+        <td style="padding:8px;text-align:center">14/30</td>
+        <td style="padding:8px;text-align:center">0:43</td>
+        <td style="padding:8px;text-align:center"><span class="badge badge-yellow">47%</span></td>
+        <td style="padding:8px;text-align:center"><button onclick="delOneResult(0)" style="background:none;border:none;cursor:pointer;font-size:1rem;color:var(--red)">✕</button></td>
+      </tr></tbody>
+  </table></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TITLE OVERLAY -->
+<!-- CONFIRM MODAL -->
+<div id="confirm-modal" style="display:none" class="modal-overlay">
+  <div class="modal-box">
+    <h3 id="modal-title">Растау</h3>
+    <p id="modal-text">Жалғастырасыз ба?</p>
+    <div class="modal-btns">
+      <button class="btn btn-ghost" onclick="closeModal()">Жоқ</button>
+      <button class="btn btn-red" id="modal-confirm-btn">Иә, өшіру</button>
+    </div>
+  </div>
+</div>
+
+<div id="title-overlay" style="display:none;position:fixed;inset:0;z-index:500;align-items:center;justify-content:center;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);"></div>
+<div id="toast" class="" style="background: var(--green);">✅ 50 сұрақ «Тарих» бөліміне бекітілді!</div>
+
+<script>
+// ============================================================
+// EMBEDDED DATA — экспорттағанда осы жерге жазылады
+// ============================================================
+var BAKED_QUESTIONS = {"5":[{"text":"Алғашқы адамдар қай жерде пайда болды?","options":["Африкада","Еуропада","Азияда","Америкада"],"correct":0},{"text":"Ежелгі Египеттің негізгі өзені қайсы?","options":["Ніл","Тигр","Евфрат","Янцзы"],"correct":0},{"text":"Ежелгі Грекияда демократия алғаш қай қала-мемлекетте пайда болды?","options":["Афина","Спарта","Фивы","Коринф"],"correct":0},{"text":"Рим империясының астанасы қай қала болды?","options":["Рим","Константинополь","Александрия","Афина"],"correct":0},{"text":"Орта ғасырларда Еуропада қандай құрылыс үстемдік етті?","options":["Феодализм","Демократия","Капитализм","Социализм"],"correct":0},{"text":"Қайта өрлеу дәуірі қай ғасырларда басталды?","options":["XIV–XVI ғасырлар","V–X ғасырлар","XVII–XVIII ғасырлар","XIX ғасыр"],"correct":0},{"text":"Ұлы географиялық ашылулар кезінде Американы кім ашты?","options":["Христофор Колумб","Васко да Гама","Фернан Магеллан","Джеймс Кук"],"correct":0},{"text":"Француз буржуазиялық революциясы қай жылы басталды?","options":["1789 ж.","1776 ж.","1917 ж.","1848 ж."],"correct":0},{"text":"Қайта өрлеу дәуіріндегі ұлы суретші кім?","options":["Леонардо да Винчи","Исаак Ньютон","Вольтер","Карл Маркс"],"correct":0},{"text":"Жаңа заман тарихындағы ең маңызды оқиға қайсы?","options":["Ұлы географиялық ашылулар және өнеркәсіп төңкерісі","Тек Рим империясының құлауы","Тек Орта ғасырлардағы крест жорықтары","Тек Ежелгі Шығыс өркениеттері"],"correct":0}],"6":[],"7":[{"text":"Шоқан Уәлихановтың азан шақырып қойған аты қандай?","options":["Мұхамедқанафия","Шыңғыс","Уәли","Абылай"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Шоқан Уәлиханов қай жылы Кадет корпусына оқуға түсті?","options":["1847","1835","1853","1855"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Шоқан Уәлиханов Кадет корпусында кіммен бірге оқыды?","options":["Г.Н. Потанин","П.П. Семенов-Тяншанский","Гасфорт","Достоевский"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Шоқан Уәлиханов 1853 жылы қандай қызметке орналасты?","options":["Адъютант","Тілмаш","Мұғалім","Инспектор"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Шоқан Уәлихановтың алғашқы экспедициясы қай жылы болды?","options":["1855","1856","1857","1858"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Шоқан Уәлиханов 1856 жылы кіммен танысты?","options":["П.П. Семенов-Тяншанский","Г.Н. Потанин","Гасфорт","Достоевский"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Шоқан Уәлиханов «Манас» дастаның қай сапарында жазып алды?","options":["Ыстықкөл экспедициясында","Қашқар сапарында","Іле Алатау сапарында","Омбы сапарында"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Шоқан Уәлихановтың атақты еңбегі қай сапардан кейін жазылды?","options":["Қашқар сапары","Ыстықкөл сапары","Іле Алатау сапары","Петербор сапары"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Шоқан Уәлиханов қай жылы Петерборға барды?","options":["1859","1857","1861","1865"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Шоқан Уәлиханов қай жерде қайтыс болды?","options":["Алтынемел жотасы","Омбы","Петербор","Құлжа"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Ыбырай Алтынсарин қай жылы мектепті алтын медальмен бітірді?","options":["1857","1859","1860","1868"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Ыбырай Алтынсарин қай мектепте оқыды?","options":["Орынбордағы орыс-қазақ мектебі","Торгай мектебі","Қостанай мектебі","Семей медресесі"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Ыбырай Алтынсарин 1860 жылы қайда мұғалім болды?","options":["Торгайда","Орынборда","Ырғызда","Қостанайда"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Ыбырай Алтынсарин қай жылы мектеп инспекторы болды?","options":["1879","1868","1888","1889"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Ыбырай Алтынсарин қазақ қыздарына арналған мектепті қай жылы ашты?","options":["1888 (Ырғызда)","1891 (Торғайда)","1893 (Қостанайда)","1896 (Ақтөбеде)"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Ыбырай Алтынсарин «Қазақ хрестоматиясы» деген оқулық жазды ма?","options":["Иә","Жоқ","Тек «Қарасөз»","Тек өлең"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Ыбырай Алтынсарин қай қаласында қайтыс болды?","options":["Қостанай","Торгай","Орынбор","Семей"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Абай Құнанбаев қай жылы дүниеге келді?","options":["1845","1835","1841","1858"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Абай Құнанбаев қай медреседе оқыды?","options":["Семейдегі Ахмет Риза медресесі","Орынбор мектебі","Торгай мектебі","Қостанай училищесі"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Абай Құнанбаев көркем шығармашылыққа қай жылдардан бастап ден қойды?","options":["1886","1845","1855","1879"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Абай Құнанбаев «Қарасөздер» атты шығарма жазды ма?","options":["Иә","Жоқ","Тек өлең","Тек дастан"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Абай Құнанбаев қай классиктердің шығармаларын аударды?","options":["Пушкин, Лермонтов, Крылов","Шекспир, Гете","Навои, Фирдоуси","Потанин, Семенов"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Абай Құнанбаевтың әйгілі әндерінің бірі қандай?","options":["«Көзімнің қарасы»","«Манас»","«Қозы Көрпеш»","«Ер Көкше»"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Абай Құнанбаев «Евгений Онегин» поэмасын аударғанда қандай ән шығарды?","options":["«Татьянаның қырдағы әні»","«Желсіз түнде жарық ай»","«Қарасөз»","«Масғұт»"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Абай Құнанбаев қай қаласында мұражай-үйі бар?","options":["Семей","Қостанай","Торгай","Орынбор"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Шоқан Уәлиханов Абылай ханның кімнің немересі?","options":["Уәли ханның","Шыңғыс ханның","Құсмұрынның","Гасфорттың"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Шоқан Уәлиханов қай экспедицияда «Манас» дастаның жазып алды?","options":["Алатау қырғыздарына сапар","Қашқар сапары","Іле Алатау сапары","Петербор сапары"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Ыбырай Алтынсарин қазақ қыздарының білім алуын тұңғыш көтерді ме?","options":["Иә","Жоқ","Тек ұлдар үшін","Тек ересектер үшін"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Абай Құнанбаевтың шығармашылығындағы басты идея қандай?","options":["Еңбексүйгіштік және тәрбие","Отаршылдыққа қарсы күрес","Фольклор жинау","Экспедиция"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Шоқан Уәлиханов қай қоғамның толық мүшесі болды?","options":["Орыс географиялық қоғамы","Ресей Ғылым Академиясы","Кадет корпусы","Торғай басқармасы"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Ыбырай Алтынсарин қанша орыс-қазақ училищесін ашты?","options":["Төрт","Бес","Алты","Үш"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Абай Құнанбаев «Қарасөздерінде» не туралы жазды?","options":["Өзін-өзі тәрбиелеу","Экспедиция","Манас дастаны","Қырғыздар"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Шоқан Уәлихановтың еңбегі қай тілге аударылды?","options":["Ағылшын тіліне","Қазақ тіліне","Татар тіліне","Парсы тіліне"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Ыбырай Алтынсарин қай газетте ойын жариялады?","options":["«Оренбургский листок»","«Манас»","«Қазақ хрестоматиясы»","«Қарасөз»"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Абай Құнанбаев қай өңірде туған?","options":["Семей облысы, Шыңғыс тауы","Торғай облысы","Құсмұрын бекінісі","Алтынемел"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Шоқан Уәлиханов қай жылы қайтыс болды?","options":["1865","1889","1904","1857"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Ыбырай Алтынсарин қай жылы қайтыс болды?","options":["1889","1865","1904","1859"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Абай Құнанбаев қай жылы қайтыс болды?","options":["1904","1889","1865","1857"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Шоқан Уәлиханов «Қырдағы мұсылманшылық туралы» еңбегін жазды ма?","options":["Иә","Жоқ","Тек «Манас»","Тек «Қашқар»"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Ыбырай Алтынсарин қазақ халқының дәстүрін қандай еңбектерінде зерттеді?","options":["Құда түсу мен үйлену, жерлеу очерктері","Манас дастанында","Қашқар сапарында","Петербор хаттарында"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Абай Құнанбаев молдаларды қалай атады?","options":["Зиянды дұмшелер","Дарынды ғалым","Көрнекті ағартушы","Ұстаздардың ұстазы"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Шоқан Уәлихановтың ескерткіші қайда?","options":["Алматы қаласы","Қостанай","Торгай","Семей"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Ыбырай Алтынсариннің ескерткіші қай облыста?","options":["Қостанай облысы","Семей","Алматы","Алтынемел"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Абай Құнанбаевтың ескерткіші қайда?","options":["Алматы қаласы","Қостанай","Торғай","Омбы"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Шоқан Уәлиханов қазақтың тұңғыш ғалымы ретінде танылды ма?","options":["Иә","Жоқ","Тек ақын","Тек мұғалім"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Ыбырай Алтынсарин «Ұстаздардың ұстазы» деп аталды ма?","options":["Иә","Жоқ","Тек ғалым","Тек ақын"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Абай Құнанбаев «Ұлы Абай» атанды ма?","options":["Иә","Жоқ","Тек ғалым","Тек ағартушы"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Шоқан Уәлихановтың денсаулығына қай сапар қатты әсер етті?","options":["Қашқар сапары","Ыстықкөл","Іле Алатау","Петербор"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Ыбырай Алтынсарин қазақ қыздарына арналған қанша училище ашты?","options":["Бірнеше (Ырғыз, Торғай, Қостанай, Ақтөбе)","Бір","Ешқандай","Тек ұлдарға"],"correct":0,"sectionId":"sec_1777527903290"},{"text":"Абай Құнанбаевтың шығармашылығының негізгі бөлігі не?","options":["Әндері","Экспедициялар","Оқулықтар","Фольклор жинау"],"correct":0,"sectionId":"sec_1777527903290"}],"8":[],"9":[],"10":[],"11":[]}; // { '5': [...], '6': [...], ... }
+var BAKED_SETTINGS = {"secPerQ":20,"shuffle":"1"}; // { secPerQ, shuffle }
+var BAKED_SECTIONS = {"7":[{"id":"sec_1777527903290","name":"Тарих","secPerQ":50}]}; // { '5': [{name,count},...], ... }
+var IS_STUDENT_FILE = true; // экспорттағанда true болады — Admin панелі жасырылады
+// ============================================================
+
+const ADMIN_PASSWORD = 'admin123';
+const CLASSES = ['5','6','7','8','9','10','11'];
+const CIRC    = 2*Math.PI*46; // ~289
+
+const TITLES = {
+  1:{crown:'👑',color:'#f59e0b',text:'AI-Хронологияның Алтын Ханы',   stars:'⭐⭐⭐⭐⭐',rankLabel:'🥇 1-ОРЫН'},
+  2:{crown:'🥈',color:'#94a3b8',text:'AI-Хронологияның Күміс Сұлтаны',stars:'⭐⭐⭐⭐',  rankLabel:'🥈 2-ОРЫН'},
+  3:{crown:'🥉',color:'#cd7c2f',text:'AI-Хронологияның Қола Әміршісі', stars:'⭐⭐⭐',   rankLabel:'🥉 3-ОРЫН'},
+};
+
+// ---- Load state ----
+// Priority: BAKED_QUESTIONS (exported file) > localStorage
+function initQuestions() {
+  const hasBaked = Object.keys(BAKED_QUESTIONS).some(k=>BAKED_QUESTIONS[k]?.length>0);
+  if (hasBaked) {
+    // Exported file — use baked data, save to localStorage
+    allQuestions = JSON.parse(JSON.stringify(BAKED_QUESTIONS));
+    CLASSES.forEach(c=>{if(!allQuestions[c])allQuestions[c]=[];});
+    localStorage.setItem('bt_q', JSON.stringify(allQuestions));
+    isExportedFile = true;
+  } else {
+    const stored = localStorage.getItem('bt_q');
+    allQuestions = stored ? JSON.parse(stored) : {};
+    CLASSES.forEach(c=>{if(!allQuestions[c])allQuestions[c]=[];});
+    isExportedFile = false;
+  }
+}
+
+function initSettings() {
+  if (BAKED_SETTINGS) {
+    settings = BAKED_SETTINGS;
+  } else {
+    const s = localStorage.getItem('bt_settings');
+    settings = s ? JSON.parse(s) : {secPerQ:30,shuffle:1};
+    if(!settings.secPerQ) settings.secPerQ=30;
+  }
+}
+
+function initSections() {
+  if (BAKED_SECTIONS) {
+    sections = BAKED_SECTIONS;
+    localStorage.setItem('bt_sections', JSON.stringify(sections));
+  } else {
+    const s = localStorage.getItem('bt_sections');
+    sections = s ? JSON.parse(s) : {};
+  }
+}
+
+var allQuestions = {};
+var results      = []; // Firebase-тен жүктеледі
+
+const firebaseConfig = {
+  apiKey: "AIzaSyACCQ6Yg4DjWARGHYAQBCj2ELQ6Hr-5cbw",
+  authDomain: "tarih-test-1.firebaseapp.com",
+  projectId: "tarih-test-1",
+  storageBucket: "tarih-test-1.firebasestorage.app",
+  messagingSenderId: "420330582023",
+  appId: "1:420330582023:web:e1ee2543dbb76a7c2b7aa2",
+  measurementId: "G-BEGKJT8S7L"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+const db = firebase.firestore();
+
+// Firestore-тан нәтижелерді нақты уақытта (realtime) оқу
+db.collection('results').onSnapshot(snap => {
+  let newRes = [];
+  snap.forEach(doc => {
+    let data = doc.data();
+    data.id = doc.id;
+    newRes.push(data);
+  });
+  results = newRes.sort((a,b)=>b.score-a.score||(a.time-b.time));
+  
+  const lbPage = document.getElementById('page-leaderboard');
+  if (lbPage && lbPage.classList.contains('active')) {
+    renderLeaderboard();
+    renderLBMy();
+  }
+  const mrPage = document.getElementById('page-myresults');
+  if (mrPage && mrPage.classList.contains('active')) {
+    renderMyResults();
+  }
+  const adPage = document.getElementById('page-admin');
+  if (adPage && adPage.classList.contains('active') && window.adminLoggedIn) {
+    renderAdminResults();
+  }
+  updateHome();
+});
+var settings     = {secPerQ:30,shuffle:1};
+var sections     = JSON.parse(localStorage.getItem('bt_sections')||'{}'); // {cls: [{name,count},...]}
+var isExportedFile = false;
+initQuestions();
+initSettings();
+initSections();
+
+// Hide admin tab if student file
+if (IS_STUDENT_FILE) {
+  window._studentMode = true;
+} else {
+  window._studentMode = false;
+}
+
+var adminLoggedIn  = false;
+var selectedClass  = '';
+var selectedSection = null; // {name, count, startIdx}
+var adminClass     = '5';
+var currentStudent = null;
+var currentAnswers = {};
+var currentQIndex  = 0;
+var shuffledQ      = [];
+var qTimerInt      = null;
+var qSecLeft       = 30;
+var elapsedInt     = null;
+var elapsedSec     = 0;
+var testStart      = null;
+var lbFilter       = 'all';
+
+// ===== NAV =====
+function showPage(p) {
+  // Block admin access in student file
+  if (p === 'admin' && window._studentMode) {
+    showToast('Бұл файлда Админ панелі жоқ', 'red');
+    return;
+  }
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  // top nav
+  ['home','student','myresults','leaderboard','admin'].forEach(id=>{
+    const el=document.getElementById('nt-'+id);
+    if(el) el.classList.toggle('active', id===p);
+  });
+  // bottom nav
+  ['home','student','myresults','leaderboard','admin'].forEach(id=>{
+    const el=document.getElementById('bn-'+id);
+    if(el) el.classList.toggle('active', id===p);
+  });
+  if(p==='leaderboard'){renderLeaderboard();renderLBMy();}
+  if(p==='home')updateHome();
+  if(p==='admin'){
+    if(adminLoggedIn){renderAdmin();}
+    else{
+      document.getElementById('admin-login').style.display='block';
+      document.getElementById('admin-panel').style.display='none';
+    }
+  }
+  if(p==='myresults')renderMyResults();
+  if(p==='student')prefillStudentName();
+}
+
+// ===== PREFILL =====
+function prefillStudentName(){
+  const hint = document.getElementById('s-account-hint');
+  const prompt = document.getElementById('s-login-prompt');
+  if(currentLoggedUser){
+    document.getElementById('s-first').value = currentLoggedUser.first;
+    document.getElementById('s-last').value  = currentLoggedUser.last;
+    if(hint){hint.style.display='block';hint.innerHTML='👤 <strong>'+currentLoggedUser.fullName+'</strong> ретінде кірдіңіз — нәтижелер аккаунтыңызға сақталады';}
+    if(prompt) prompt.style.display='none';
+  } else {
+    if(hint) hint.style.display='none';
+    if(prompt) prompt.style.display='flex';
+  }
+}
+
+// ===== HOME =====
+function updateHome() {
+  // class overview
+  const co=document.getElementById('class-q-overview');
+  if(co) co.innerHTML=CLASSES.map(c=>`
+    <div style="background:var(--card);border:1.5px solid ${(allQuestions[c]?.length||0)>0?'var(--accent2)':'var(--border)'};border-radius:10px;padding:12px;text-align:center">
+      <div style="font-family:'Unbounded',sans-serif;font-size:1.5rem;font-weight:800;color:${(allQuestions[c]?.length||0)>0?'var(--accent2)':'var(--muted)'}">${allQuestions[c]?.length||0}</div>
+      <div style="font-size:.76rem;color:var(--muted)">${c}-сынып</div>
+    </div>`).join('');
+  if(results.length>0){
+    document.getElementById('recent-wrap').style.display='block';
+    document.getElementById('recent-results').innerHTML=results.slice(-5).reverse().map(r=>
+      `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)">
+        <span style="font-weight:600">${r.name} <span class="badge badge-blue">${r.cls}-сынып</span></span>
+        <span class="badge badge-${r.pct>=70?'green':r.pct>=40?'yellow':'red'}">${r.score}/${r.total} (${r.pct}%)</span>
+      </div>`).join('');
+  }
+  // update student timer preview
+  const htv=document.getElementById('home-sec');
+  if(htv) htv.textContent=settings.secPerQ+' сек';
+}
+
+// ===== STUDENT =====
+function selectClass(btn,cls){
+  document.querySelectorAll('.class-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedClass=cls;
+  selectedSection=null;
+  const lb=document.getElementById('cls-label');
+  lb.textContent=cls+'-сынып таңдалды ✓';
+  lb.style.color='var(--green)';
+  renderStudentSections(cls);
+}
+
+function renderStudentSections(cls){
+  const wrap = document.getElementById('s-section-wrap');
+  const list = document.getElementById('s-section-list');
+  const secs = sections[cls]||[];
+  const qs   = allQuestions[cls]||[];
+  if(!secs.length || !qs.length){wrap.style.display='none';return;}
+  // Only show sections that have at least 1 question
+  const activeSecs = secs.filter(s=>qs.some(q=>q.sectionId===s.id));
+  if(!activeSecs.length){wrap.style.display='none';return;}
+  wrap.style.display='block';
+  list.innerHTML = activeSecs.map(s=>{
+    const qCount = qs.filter(q=>q.sectionId===s.id).length;
+    const estMin = Math.ceil(qCount*s.secPerQ/60);
+    const isSel  = selectedSection && selectedSection.id===s.id;
+    return `<div onclick="selectSection('${s.id}')" style="cursor:pointer;padding:12px 16px;border-radius:10px;border:1.5px solid ${isSel?'var(--accent)':'var(--border)'};background:${isSel?'rgba(245,158,11,.1)':'var(--surface)'};display:flex;align-items:center;gap:12px;transition:all .2s">
+      <div style="width:38px;height:38px;border-radius:8px;background:${isSel?'var(--accent)':'var(--border)'};display:flex;align-items:center;justify-content:center;font-size:1.1rem">📂</div>
+      <div style="flex:1">
+        <div style="font-weight:700">${s.name}</div>
+        <div style="font-size:.78rem;color:var(--muted)">${qCount} сұрақ • ⏱ ${s.secPerQ} сек/сұрақ • ~${estMin} мин</div>
+      </div>
+      ${isSel?'<span style="color:var(--accent);font-size:1.3rem;font-weight:800">✓</span>':''}
+    </div>`;
+  }).join('');
+}
+
+function selectSection(secId){
+  const cls  = selectedClass;
+  const secs = sections[cls]||[];
+  const s    = secs.find(x=>x.id===secId);
+  if(!s) return;
+  selectedSection = {id:secId, name:s.name, secPerQ:s.secPerQ};
+  renderStudentSections(cls);
+}
+
+function startTest(){
+  const first=document.getElementById('s-first').value.trim();
+  const last=document.getElementById('s-last').value.trim();
+  if(!first||!last){showToast('Аты-жөніңізді толтырыңыз!','red');return;}
+  if(!selectedClass){showToast('Сыныпты таңдаңыз!','red');return;}
+  const qs=allQuestions[selectedClass]||[];
+  if(!qs.length){showToast(selectedClass+'-сынып үшін тесттер жоқ!','red');return;}
+  const hasSections = (sections[selectedClass]||[]).filter(s=>qs.some(q=>q.sectionId===s.id)).length>0;
+  if(hasSections && !selectedSection){showToast('Бөлімді таңдаңыз!','red');return;}
+  currentStudent={first,last,cls:selectedClass,name:`${last} ${first}`,section:selectedSection?selectedSection.name:null};
+  currentAnswers={};currentQIndex=0;
+  // Filter questions by section
+  let srcQ;
+  if(selectedSection){
+    srcQ = qs.filter(q=>q.sectionId===selectedSection.id);
+    // Use section-specific secPerQ
+    settings._overrideSec = selectedSection.secPerQ;
+  } else {
+    srcQ = [...qs];
+    delete settings._overrideSec;
+  }
+  if(!srcQ.length){showToast('Бұл бөлімде сұрақ жоқ!','red');return;}
+  
+  shuffledQ = srcQ.map(q => {
+    let opts = [...q.options];
+    let correctIdx = q.correct;
+    let correctText = opts[correctIdx];
+    
+    // Жауап нұсқаларын араластыру
+    if (settings.shuffle == 1) {
+      for(let i=opts.length-1; i>0; i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [opts[i], opts[j]] = [opts[j], opts[i]];
+      }
+      correctIdx = opts.indexOf(correctText);
+    }
+    return { ...q, options: opts, correct: correctIdx };
+  });
+
+  // Сұрақтардың өзін араластыру
+  if (settings.shuffle == 1) {
+    shuffle(shuffledQ);
+  }
+
+  elapsedSec=0;testStart=Date.now();
+  document.getElementById('reg-form').style.display='none';
+  document.getElementById('test-interface').style.display='block';
+  document.getElementById('test-result').style.display='none';
+  startElapsed();buildQNav();renderQ();startQTimer();
+}
+
+function startElapsed(){
+  clearInterval(elapsedInt);
+  elapsedInt=setInterval(()=>{
+    elapsedSec++;
+    const m=Math.floor(elapsedSec/60),s=elapsedSec%60;
+    const el=document.getElementById('tb-el');
+    if(el)el.textContent=m+':'+String(s).padStart(2,'0');
+  },1000);
+}
+
+function startQTimer(){
+  clearInterval(qTimerInt);
+  const sec = settings._overrideSec || settings.secPerQ;
+  qSecLeft=sec;
+  updateCirc();
+  qTimerInt=setInterval(()=>{
+    qSecLeft--;updateCirc();
+    if(qSecLeft<=0){clearInterval(qTimerInt);onTimeout();}
+  },1000);
+}
+
+function updateCirc(){
+  const sec = settings._overrideSec || settings.secPerQ;
+  const pct=qSecLeft/sec;
+  const off=CIRC*(1-pct);
+  const arc=document.getElementById('ct-arc'),txt=document.getElementById('ct-sec');
+  if(!arc||!txt)return;
+  arc.style.strokeDashoffset=off;
+  arc.style.stroke=pct<=.33?'var(--red)':pct<=.5?'var(--orange)':'var(--accent)';
+  txt.textContent=qSecLeft;
+  txt.className='ct-seconds'+(qSecLeft<=10?' warning':'');
+}
+
+function onTimeout(){
+  const f=document.createElement('div');f.className='timeout-flash';document.body.appendChild(f);setTimeout(()=>f.remove(),500);
+  if(currentQIndex===shuffledQ.length-1)submitTest();
+  else{currentQIndex++;renderQ();updateQNav();startQTimer();}
+}
+
+function buildQNav(){
+  document.getElementById('q-nav').innerHTML=shuffledQ.map((_,i)=>
+    `<button onclick="goQ(${i})" id="qn${i}" style="width:30px;height:30px;border-radius:7px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-weight:700;font-size:.75rem;transition:all .2s;">${i+1}</button>`).join('');
+  updateQNav();
+}
+
+function updateQNav(){
+  const ans=Object.keys(currentAnswers).length;
+  shuffledQ.forEach((_,i)=>{
+    const b=document.getElementById('qn'+i);if(!b)return;
+    b.style.background=currentAnswers[i]!==undefined?'var(--accent)':'var(--surface)';
+    b.style.color=currentAnswers[i]!==undefined?'#000':'var(--text)';
+    b.style.borderColor=i===currentQIndex?'var(--accent2)':'var(--border)';
+    b.style.transform=i===currentQIndex?'scale(1.2)':'scale(1)';
+  });
+  const tq=document.getElementById('tb-qnum');if(tq)tq.textContent=`${currentQIndex+1}/${shuffledQ.length}`;
+  const ta=document.getElementById('tb-ans');if(ta)ta.textContent=ans;
+  const tl=document.getElementById('tb-left');if(tl)tl.textContent=shuffledQ.length-ans;
+}
+
+function goQ(i){currentQIndex=i;renderQ();updateQNav();startQTimer();}
+
+function renderQ(){
+  const q=shuffledQ[currentQIndex],opts=['A','B','C','D'];
+  document.getElementById('q-area').innerHTML=`
+    <div class="question-card">
+      <div class="q-num">Сұрақ ${currentQIndex+1} / ${shuffledQ.length}</div>
+      <div class="q-text">${q.text}</div>
+      <div class="options">
+        ${q.options.map((o,i)=>`
+          <div class="option ${currentAnswers[currentQIndex]===i?'selected':''}" onclick="selAns(${i})">
+            <div class="opt-letter">${opts[i]}</div><div>${o}</div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  const isLast=currentQIndex===shuffledQ.length-1;
+  document.getElementById('btn-next').style.display=isLast?'none':'inline-flex';
+  document.getElementById('btn-submit').style.display=isLast?'inline-flex':'none';
+  document.getElementById('btn-prev').disabled=currentQIndex===0;
+}
+
+function selAns(i){currentAnswers[currentQIndex]=i;renderQ();updateQNav();}
+function changeQ(d){
+  currentQIndex=Math.max(0,Math.min(shuffledQ.length-1,currentQIndex+d));
+  renderQ();updateQNav();startQTimer();
+}
+
+function submitTest(){
+  clearInterval(qTimerInt);clearInterval(elapsedInt);
+  const tt=Math.floor((Date.now()-testStart)/1000);
+  let correct=0;
+  shuffledQ.forEach((q,i)=>{if(currentAnswers[i]===q.correct)correct++;});
+  const pct=Math.round((correct/shuffledQ.length)*100);
+  const result={name:currentStudent.name,cls:currentStudent.cls,section:currentStudent.section||null,score:correct,total:shuffledQ.length,pct,time:tt,date:new Date().toLocaleDateString('kk-KZ'),accountName:currentLoggedUser?currentLoggedUser.fullName:null};
+  
+  // Firebase базасына сақтау
+  db.collection('results').add(result).catch(err => console.error("Firebase error: ", err));
+  
+  // Локалды түрде лезде жаңарту (UI үшін)
+  results.push(result);
+  results.sort((a,b)=>b.score-a.score||(a.time-b.time));
+  // Save to user history if logged in
+  if(currentLoggedUser){
+    const accounts=getAccounts();
+    const acc=accounts.find(a=>a.fullName===currentLoggedUser.fullName);
+    if(acc){if(!acc.history)acc.history=[];acc.history.push(result);saveAccounts(accounts);}
+  }
+  const rank=results.findIndex(r=>r.name===result.name&&r.score===result.score&&r.time===result.time)+1;
+  if(rank<=3){showTitleScreen(result,rank,correct,shuffledQ.length,tt);}
+  else{showResultPage(result,rank,correct,shuffledQ.length,tt);}
+}
+
+function showTitleScreen(result,rank,correct,total,tt){
+  const t=TITLES[rank];
+  const tm=Math.floor(tt/60),ts=tt%60;
+  const ov=document.getElementById('title-overlay');
+  ov.style.display='flex';
+  ov.innerHTML=`
+    <div class="title-box">
+      <div class="title-crown">${t.crown}</div>
+      <div class="title-stars">${t.stars}</div>
+      <div class="title-name">${result.name}</div>
+      <div class="title-rank-badge" style="background:${t.color}20;color:${t.color};border:1.5px solid ${t.color}">${t.rankLabel}</div>
+      <div class="title-text" style="margin-top:12px">${t.text}</div>
+      <div class="title-meta">${correct}/${total} дұрыс &nbsp;•&nbsp; ${result.cls}-сынып &nbsp;•&nbsp; ⏱${tm}:${String(ts).padStart(2,'0')}</div>
+      <button class="btn btn-primary" style="width:100%" onclick="closeTitleScreen()">🎯 Нәтижені толық көру</button>
+    </div>`;
+  // store for close
+  ov._result=result;ov._rank=rank;ov._correct=correct;ov._total=total;ov._tt=tt;
+}
+
+function closeTitleScreen(){
+  const ov=document.getElementById('title-overlay');
+  const {_result,_rank,_correct,_total,_tt}=ov;
+  ov.style.display='none';
+  showResultPage(_result,_rank,_correct,_total,_tt);
+}
+
+function showResultPage(result,rank,correct,total,tt){
+  document.getElementById('test-interface').style.display='none';
+  document.getElementById('test-result').style.display='block';
+  document.getElementById('res-emoji').textContent=result.pct>=80?'🎉':result.pct>=50?'👍':'😅';
+  document.getElementById('res-score').textContent=correct;
+  document.getElementById('res-total').textContent=`/ ${total} дұрыс жауап`;
+  const tm=Math.floor(tt/60),ts=tt%60;
+  document.getElementById('res-time').textContent=`⏱ Жалпы уақыт: ${tm} мин ${String(ts).padStart(2,'0')} сек`;
+  const rankTxt=rank<=3?`${rank}-орын — ${TITLES[rank].text}`:`${rank}-орын`;
+  document.getElementById('res-rank').textContent=`📊 ${rankTxt}`;
+  const opts=['A','B','C','D'];
+  document.getElementById('review-area').innerHTML=shuffledQ.map((q,i)=>{
+    const ans=currentAnswers[i],isRight=ans===q.correct;
+    return `<div class="q-list-item" style="flex-direction:column">
+      <div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:8px">
+        <span class="q-idx">${i+1}</span>
+        <span style="font-weight:600;flex:1">${q.text}</span>
+        <span class="badge ${isRight?'badge-green':'badge-red'}">${isRight?'✓':'✗'}</span>
+      </div>
+      <div class="options" style="gap:5px">
+        ${q.options.map((o,j)=>`
+          <div class="option ${j===q.correct?'correct':j===ans&&ans!==q.correct?'wrong':''}" style="padding:9px 12px;cursor:default">
+            <div class="opt-letter" style="width:24px;height:24px;font-size:.7rem">${opts[j]}</div>
+            <div style="font-size:.85rem">${o}</div>
+            ${j===q.correct?'<span style="margin-left:auto;color:var(--green);font-size:.72rem">✓ Дұрыс</span>':''}
+            ${j===ans&&ans!==q.correct?'<span style="margin-left:auto;color:var(--red);font-size:.72rem">Сіздің жауабыңыз</span>':''}
+          </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function resetStudent(){
+  currentStudent=null;currentAnswers={};currentQIndex=0;selectedClass='';selectedSection=null;
+  delete settings._overrideSec;
+  document.getElementById('reg-form').style.display='block';
+  document.getElementById('test-interface').style.display='none';
+  document.getElementById('test-result').style.display='none';
+  ['s-first','s-last'].forEach(id=>document.getElementById(id).value='');
+  document.querySelectorAll('.class-btn').forEach(b=>b.classList.remove('selected'));
+  const lb=document.getElementById('cls-label');lb.textContent='Сынып таңдалмаған';lb.style.color='var(--muted)';
+  const sw=document.getElementById('s-section-wrap');if(sw)sw.style.display='none';
+  prefillStudentName();
+}
+
+// ===== LEADERBOARD =====
+var lbMyFilter = 'all';
+
+function switchLbTab(tab, btn) {
+  document.querySelectorAll('.lb-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('lb-global-panel').style.display = tab==='global'?'block':'none';
+  document.getElementById('lb-my-panel').style.display = tab==='my'?'block':'none';
+  if(tab==='my') renderLBMy();
+}
+
+function filterLB(cls,btn){
+  lbFilter=cls;
+  document.querySelectorAll('#lb-filter-bar .atab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');renderLeaderboard();
+}
+
+function filterLBMy(cls,btn){
+  lbMyFilter=cls;
+  document.querySelectorAll('#lb-my-filter-bar .atab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');renderLBMyList();
+}
+
+// Get best result per unique student name
+function getBestResults(list) {
+  const map = {};
+  list.forEach(r => {
+    const key = r.name + '|' + r.cls;
+    if (!map[key] || r.score > map[key].score || (r.score === map[key].score && r.time < map[key].time)) {
+      map[key] = r;
+    }
+  });
+  return Object.values(map).sort((a,b)=>b.score-a.score||(a.time-b.time));
+}
+
+function renderLeaderboard(){
+  const c=document.getElementById('lb-container');
+  let src=lbFilter==='all'?[...results]:results.filter(r=>r.cls===lbFilter);
+  const list=getBestResults(src).slice(0,50);
+  if(!list.length){c.innerHTML='<div style="text-align:center;padding:48px;color:var(--muted)"><div style="font-size:3rem">🏆</div><br>Нәтиже жоқ</div>';return;}
+  const medals=['🥇','🥈','🥉'];
+  const myName = currentLoggedUser ? currentLoggedUser.fullName : null;
+  c.innerHTML='<div class="leaderboard">'+list.map((r,i)=>{
+    const tm=Math.floor(r.time/60),ts=r.time%60;
+    const ti=i<3?TITLES[i+1]:null;
+    const isMe = myName && r.name === myName;
+    return `<div class="lb-row rank-${i<3?i+1:''} ${isMe?'my-lb-highlight':''}">
+      <div class="rank-badge">${i<3?medals[i]:i+1}</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <span style="font-weight:700">${r.name}${isMe?' <span style="font-size:.7rem;color:var(--accent2)">(Сіз)</span>':''}</span>
+          <span class="badge badge-blue">${r.cls}-сынып</span>
+          ${r.section?`<span class="badge badge-yellow" style="font-size:.68rem">📂 ${r.section}</span>`:''}
+        </div>
+        ${ti?`<div class="lb-title-small">${ti.text}</div>`:''}
+        <div style="font-size:.78rem;color:var(--muted)">${r.date}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:1rem;color:var(--accent2)">${r.score}<span style="color:var(--muted);font-size:.74rem">/${r.total}</span></div>
+        <div style="font-size:.78rem;color:var(--muted)">⏱${tm}:${String(ts).padStart(2,'0')}</div>
+      </div>
+      <span class="badge badge-${r.pct>=70?'green':r.pct>=40?'yellow':'red'}">${r.pct}%</span>
+    </div>`;
+  }).join('')+'</div>';
+}
+
+function renderLBMy() {
+  const loginP = document.getElementById('lb-my-login-prompt');
+  const content = document.getElementById('lb-my-content');
+  if (!currentLoggedUser) {
+    loginP.style.display = 'block';
+    content.style.display = 'none';
+    return;
+  }
+  loginP.style.display = 'none';
+  content.style.display = 'block';
+  // Show user's global rank card
+  const best = getBestResults(results);
+  const rank = best.findIndex(r=>r.name===currentLoggedUser.fullName) + 1;
+  const myBest = best.find(r=>r.name===currentLoggedUser.fullName);
+  const rc = document.getElementById('lb-my-rank-card');
+  if (myBest) {
+    const medals=['🥇','🥈','🥉'];
+    rc.innerHTML = `<div style="display:flex;align-items:center;gap:16px;background:var(--card);border:1.5px solid var(--accent);border-radius:14px;padding:16px 20px;">
+      <div style="font-size:2.5rem">${rank<=3?medals[rank-1]:'#'+rank}</div>
+      <div>
+        <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:1rem">Жалпы рейтингтегі орын</div>
+        <div style="color:var(--muted);font-size:.85rem">${myBest.score}/${myBest.total} • ${myBest.pct}% • ${myBest.cls}-сынып</div>
+      </div>
+    </div>`;
+  } else {
+    rc.innerHTML = `<div style="text-align:center;padding:20px;color:var(--muted)">Әлі нәтиже жоқ</div>`;
+  }
+  renderLBMyList();
+}
+
+function renderLBMyList() {
+  if (!currentLoggedUser) return;
+  const c = document.getElementById('lb-my-container');
+  let src = lbMyFilter==='all' ? [...results] : results.filter(r=>r.cls===lbMyFilter);
+  const list = getBestResults(src).slice(0, 50);
+  if (!list.length) { c.innerHTML='<div style="text-align:center;padding:32px;color:var(--muted)">Нәтиже жоқ</div>'; return; }
+  const medals=['🥇','🥈','🥉'];
+  const myName = currentLoggedUser.fullName;
+  c.innerHTML = '<div class="leaderboard">' + list.map((r,i)=>{
+    const tm=Math.floor(r.time/60),ts=r.time%60;
+    const isMe = r.name === myName;
+    return `<div class="lb-row rank-${i<3?i+1:''} ${isMe?'my-lb-highlight':''}">
+      <div class="rank-badge">${i<3?medals[i]:i+1}</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <span style="font-weight:700">${r.name}${isMe?' <span style="font-size:.7rem;color:var(--accent2)">(Сіз)</span>':''}</span>
+          <span class="badge badge-blue">${r.cls}-сынып</span>
+        </div>
+        <div style="font-size:.78rem;color:var(--muted)">${r.date}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:1rem;color:var(--accent2)">${r.score}<span style="color:var(--muted);font-size:.74rem">/${r.total}</span></div>
+        <div style="font-size:.78rem;color:var(--muted)">⏱${tm}:${String(ts).padStart(2,'0')}</div>
+      </div>
+      <span class="badge badge-${r.pct>=70?'green':r.pct>=40?'yellow':'red'}">${r.pct}%</span>
+    </div>`;
+  }).join('') + '</div>';
+}
+
+// ===== ACCOUNT SYSTEM =====
+var currentLoggedUser = null;
+
+function getAccounts() {
+  return JSON.parse(localStorage.getItem('bt_accounts') || '[]');
+}
+function saveAccounts(arr) {
+  localStorage.setItem('bt_accounts', JSON.stringify(arr));
+}
+
+function toggleMrForm(mode) {
+  document.getElementById('mr-login-card').style.display = mode==='login'?'block':'none';
+  document.getElementById('mr-reg-card').style.display = mode==='reg'?'block':'none';
+}
+
+function mrRegister() {
+  const first = document.getElementById('mr-reg-first').value.trim();
+  const last  = document.getElementById('mr-reg-last').value.trim();
+  const pass  = document.getElementById('mr-reg-pass').value;
+  const pass2 = document.getElementById('mr-reg-pass2').value;
+  const err   = document.getElementById('mr-reg-err');
+  if (!first||!last) { err.textContent='Аты-жөніңізді толтырыңыз!'; return; }
+  if (pass.length < 4) { err.textContent='Пароль кемінде 4 таңба болуы керек!'; return; }
+  if (pass !== pass2) { err.textContent='Парольдер сәйкес келмейді!'; return; }
+  const fullName = last + ' ' + first;
+  const accounts = getAccounts();
+  if (accounts.find(a=>a.fullName===fullName)) { err.textContent='Бұл атпен аккаунт бұрыннан бар!'; return; }
+  const acc = { fullName, first, last, pass, history:[] };
+  accounts.push(acc);
+  saveAccounts(accounts);
+  currentLoggedUser = acc;
+  localStorage.setItem('bt_current_user', fullName);
+  err.textContent = '';
+  showToast('Тіркелу сәтті болды!');
+  renderMyResults();
+}
+
+function mrLogin() {
+  const nameVal = document.getElementById('mr-login-name').value.trim();
+  const pass    = document.getElementById('mr-login-pass').value;
+  const err     = document.getElementById('mr-login-err');
+  if (!nameVal||!pass) { err.textContent='Барлық өрісті толтырыңыз!'; return; }
+  const accounts = getAccounts();
+  const acc = accounts.find(a=>a.fullName===nameVal && a.pass===pass);
+  if (!acc) { err.textContent='Аты-жөні немесе пароль қате!'; return; }
+  currentLoggedUser = acc;
+  localStorage.setItem('bt_current_user', acc.fullName);
+  err.textContent = '';
+  showToast('Қош келдіңіз, ' + acc.first + '!');
+  renderMyResults();
+}
+
+function mrLogout() {
+  currentLoggedUser = null;
+  localStorage.removeItem('bt_current_user');
+  renderMyResults();
+  renderLeaderboard();
+}
+
+function renderMyResults() {
+  const guest    = document.getElementById('mr-guest');
+  const loggedin = document.getElementById('mr-loggedin');
+  if (!currentLoggedUser) {
+    guest.style.display = 'block';
+    loggedin.style.display = 'none';
+    return;
+  }
+  guest.style.display = 'none';
+  loggedin.style.display = 'block';
+
+  // Avatar
+  const initials = (currentLoggedUser.last[0]||'') + (currentLoggedUser.first[0]||'');
+  document.getElementById('mr-avatar').textContent = initials.toUpperCase();
+  document.getElementById('mr-username').textContent = currentLoggedUser.fullName;
+
+  // Get this user's history from accounts
+  const accounts = getAccounts();
+  const acc = accounts.find(a=>a.fullName===currentLoggedUser.fullName);
+  const history = acc ? (acc.history||[]) : [];
+
+  // Stats
+  const total = history.length;
+  const best  = total ? Math.max(...history.map(r=>r.pct)) : 0;
+  const avg   = total ? Math.round(history.reduce((s,r)=>s+r.pct,0)/total) : 0;
+  document.getElementById('mr-stat-total').textContent = total;
+  document.getElementById('mr-stat-best').textContent  = best + '%';
+  document.getElementById('mr-stat-avg').textContent   = avg + '%';
+  document.getElementById('mr-usermeta').textContent   = `${total} тест тапсырылды • Орташа: ${avg}%`;
+
+  // Global rank
+  const globalBest = getBestResults(results);
+  const rank = globalBest.findIndex(r=>r.name===currentLoggedUser.fullName) + 1;
+  const rc = document.getElementById('mr-rank-card');
+  const medals = ['🥇','🥈','🥉'];
+  if (rank > 0) {
+    rc.innerHTML = `<div style="display:flex;align-items:center;gap:14px">
+      <div style="font-size:2.2rem">${rank<=3?medals[rank-1]:'#'+rank}</div>
+      <div>
+        <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:.9rem;color:var(--accent)">Жалпы рейтингтегі орын</div>
+        <div style="color:var(--muted);font-size:.82rem">${rank}-орын • Барлық оқушылар арасында</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="showPage('leaderboard')">🏆 Рейтинг</button>
+    </div>`;
+  } else {
+    rc.innerHTML = `<div style="color:var(--muted);text-align:center;padding:12px">Тест тапсырсаңыз рейтинг пайда болады</div>`;
+  }
+
+  // History
+  const hEl = document.getElementById('mr-history');
+  if (!history.length) {
+    hEl.innerHTML = '<div style="text-align:center;padding:32px;color:var(--muted)">Әлі тест тапсырылмаған</div>';
+    return;
+  }
+  const sorted = [...history].reverse();
+  hEl.innerHTML = sorted.map((r,i)=>{
+    const tm=Math.floor(r.time/60),ts=r.time%60;
+    const isBest = r.pct === best;
+    return `<div class="my-result-row ${isBest?'best':''}">
+      <div style="font-family:'Unbounded',sans-serif;font-size:.8rem;color:var(--muted);width:24px">${sorted.length-i}</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <span style="font-weight:700">${r.score}/${r.total}</span>
+          <span class="badge badge-blue">${r.cls}-сынып</span>
+          ${r.section?`<span class="badge badge-yellow">📂 ${r.section}</span>`:''}
+          ${isBest?'<span class="badge badge-green">⭐ Ең жақсы</span>':''}
+        </div>
+        <div style="font-size:.78rem;color:var(--muted)">⏱${tm}:${String(ts).padStart(2,'0')} • ${r.date}</div>
+      </div>
+      <span class="badge badge-${r.pct>=70?'green':r.pct>=40?'yellow':'red'}" style="font-size:.85rem">${r.pct}%</span>
+    </div>`;
+  }).join('');
+}
+
+// Try to restore session
+(function restoreSession(){
+  const saved = localStorage.getItem('bt_current_user');
+  if (!saved) return;
+  const acc = getAccounts().find(a=>a.fullName===saved);
+  if (acc) currentLoggedUser = acc;
+})();
+
+// ===== ADMIN =====
+function adminLogin(){
+  const user=document.getElementById('admin-user').value.trim();
+  const pass=document.getElementById('admin-pass').value;
+  const errEl=document.getElementById('admin-login-err');
+  if(user==='admin' && pass===ADMIN_PASSWORD){
+    adminLoggedIn=true;
+    errEl.style.display='none';
+    document.getElementById('admin-login').style.display='none';
+    document.getElementById('admin-panel').style.display='block';
+    renderAdmin();
+  }else{
+    errEl.style.display='block';
+    document.getElementById('admin-pass').value='';
+    showToast('Логин немесе пароль қате!','red');
+  }
+}
+function adminLogout(){
+  adminLoggedIn=false;
+  document.getElementById('admin-login').style.display='block';
+  document.getElementById('admin-panel').style.display='none';
+  document.getElementById('admin-pass').value='';
+  document.getElementById('admin-user').value='';
+}
+
+function setAdminClass(cls,btn){
+  adminClass=cls;
+  document.querySelectorAll('#adm-cls-tabs .atab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('adm-cls-name').textContent=cls;
+  document.getElementById('qlist-cls').textContent=cls;
+  renderAdminQList();
+  updateAdmClsCount();
+  renderAdminSections();
+}
+
+function updateAdmClsCount(){
+  const n=(allQuestions[adminClass]||[]).length;
+  const el=document.getElementById('adm-cls-count');
+  if(el)el.textContent=`(${n} сұрақ)`;
+  const ec=document.getElementById('export-count');
+  if(ec){const total=CLASSES.reduce((s,c)=>s+(allQuestions[c]?.length||0),0);ec.textContent=`Жалпы: ${total} сұрақ`;}
+}
+
+function previewTimer(){
+  const val=parseInt(document.getElementById('adm-time').value)||30;
+  const el=document.getElementById('adm-sec-display');if(el)el.textContent=val+' сек';
+  const tot=document.getElementById('adm-total-est');
+  if(tot){const totalQ=CLASSES.reduce((s,c)=>s+(allQuestions[c]?.length||0),0);const t=val*totalQ;tot.textContent=`Жалпы болжам: ${Math.floor(t/60)} мин ${t%60} сек (${totalQ} сұрақ)`;}
+}
+
+function saveSettings(){
+  settings.secPerQ=parseInt(document.getElementById('adm-time').value)||30;
+  settings.shuffle=document.getElementById('adm-shuffle').value;
+  localStorage.setItem('bt_settings',JSON.stringify(settings));
+  showToast('Параметрлер сақталды');updateHome();previewTimer();
+}
+
+function renderAdmin(){
+  document.getElementById('adm-time').value=settings.secPerQ;
+  document.getElementById('adm-shuffle').value=settings.shuffle;
+  previewTimer();updateAdmClsCount();renderAdminQList();renderClsOverview();renderAdminResults();renderAdminSections();
+}
+
+function renderAdminQList(){
+  const qs=allQuestions[adminClass]||[];
+  document.getElementById('q-count').textContent=qs.length;
+  const el=document.getElementById('admin-q-list');
+  if(!qs.length){el.innerHTML='<p style="color:var(--muted);text-align:center;padding:16px">Сұрақтар жоқ</p>';return;}
+  const secs = sections[adminClass]||[];
+
+  // Filter
+  let filtered = qs.map((q,i)=>({...q,_origIdx:i}));
+  if(qlistFilter==='none') filtered=filtered.filter(q=>!q.sectionId);
+  else if(qlistFilter!=='all') filtered=filtered.filter(q=>q.sectionId===qlistFilter);
+
+  const opts=['A','B','C','D'];
+  const secOptions = secs.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
+
+  el.innerHTML = filtered.map(q=>{
+    const i = q._origIdx;
+    const assignedSec = secs.find(s=>s.id===q.sectionId);
+    return `<div class="q-list-item" style="flex-direction:column;gap:8px;border-color:${assignedSec?'var(--border)':'rgba(245,158,11,.3)'}">
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <div class="q-idx">${i+1}</div>
+        <div style="flex:1">
+          <div style="font-weight:600;margin-bottom:4px;font-size:.9rem">${q.text}</div>
+          <div style="font-size:.78rem;color:var(--muted)">${q.options.map((o,j)=>`<span style="color:${j===q.correct?'var(--green)':''}">${opts[j]}) ${o}</span>`).join(' | ')}</div>
+        </div>
+        <button class="btn btn-red btn-sm" onclick="delQ(${i})" style="flex-shrink:0">✕</button>
+      </div>
+      ${secs.length?`<div style="display:flex;align-items:center;gap:8px;padding-top:6px;border-top:1px solid var(--border)">
+        <span style="font-size:.75rem;color:var(--muted);white-space:nowrap">📂 Бөлім:</span>
+        <select onchange="assignQToSection(${i},this.value)" style="flex:1;padding:5px 10px;font-size:.8rem;border-radius:8px;background:var(--surface);border:1.5px solid ${assignedSec?'var(--border)':'var(--orange)'};color:var(--text)">
+          <option value="__none__" ${!q.sectionId?'selected':''}>— Бекітілмеген —</option>
+          ${secs.map(s=>`<option value="${s.id}" ${q.sectionId===s.id?'selected':''}>${s.name}</option>`).join('')}
+        </select>
+        ${assignedSec?`<span class="badge badge-green" style="white-space:nowrap;font-size:.7rem">✓ ${assignedSec.name}</span>`:`<span class="badge badge-yellow" style="white-space:nowrap;font-size:.7rem">⚠️ Бекітілмеген</span>`}
+      </div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function renderClsOverview(){
+  const el=document.getElementById('cls-overview');
+  if(!el)return;
+  el.innerHTML=CLASSES.map(c=>{
+    const n=(allQuestions[c]||[]).length;
+    return `<div style="background:var(--surface);border:1.5px solid ${n>0?'var(--accent2)':'var(--border)'};border-radius:10px;padding:12px;text-align:center;cursor:pointer" onclick="switchToClass('${c}')">
+      <div style="font-family:'Unbounded',sans-serif;font-size:1.4rem;font-weight:800;color:${n>0?'var(--accent2)':'var(--muted)'}">${n}</div>
+      <div style="font-size:.76rem;color:var(--muted)">${c}-сынып</div>
+    </div>`;
+  }).join('');
+}
+
+function switchToClass(cls){
+  const tabs=document.querySelectorAll('#adm-cls-tabs .atab');
+  tabs.forEach((b,i)=>{if(CLASSES[i]===cls){b.classList.add('active');setAdminClass(cls,b);}else b.classList.remove('active');});
+}
+
+// ===== MODAL =====
+var _modalCallback = null;
+function showModal(title, text, btnLabel, cb) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-text').textContent  = text;
+  document.getElementById('modal-confirm-btn').textContent = btnLabel || 'Иә, өшіру';
+  _modalCallback = cb;
+  const m = document.getElementById('confirm-modal');
+  m.style.display = 'flex';
+  m.style.zIndex  = '800';
+  document.getElementById('modal-confirm-btn').onclick = function(){
+    closeModal();
+    if(_modalCallback) _modalCallback();
+  };
+}
+function closeModal(){
+  document.getElementById('confirm-modal').style.display = 'none';
+  _modalCallback = null;
+}
+
+function renderAdminResults(){
+  const el = document.getElementById('admin-results');
+  if (!el) return;
+
+  if (!results || !results.length) {
+    el.innerHTML = '<p style="color:var(--muted);text-align:center;padding:20px">Нәтижелер жоқ</p>';
+    return;
+  }
+  el.innerHTML = `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.83rem">
+    <thead><tr style="border-bottom:1.5px solid var(--border)">
+      <th style="padding:8px;text-align:left;color:var(--muted)">#</th>
+      <th style="padding:8px;text-align:left;color:var(--muted)">Аты-жөні</th>
+      <th style="padding:8px;text-align:center;color:var(--muted)">Сынып</th>
+      <th style="padding:8px;text-align:center;color:var(--muted)">Нәтиже</th>
+      <th style="padding:8px;text-align:center;color:var(--muted)">Уақыт</th>
+      <th style="padding:8px;text-align:center;color:var(--muted)">%</th>
+      <th style="padding:8px;text-align:center;color:var(--muted)">Өшіру</th>
+    </tr></thead>
+    <tbody>${results.map((r,i) => {
+      const tm=Math.floor(r.time/60), ts=r.time%60;
+      return `<tr style="border-bottom:1px solid var(--border)">
+        <td style="padding:8px;font-weight:700">${i+1}</td>
+        <td style="padding:8px;font-weight:600">${r.name}</td>
+        <td style="padding:8px;text-align:center"><span class="badge badge-blue">${r.cls}</span></td>
+        <td style="padding:8px;text-align:center">${r.score}/${r.total}</td>
+        <td style="padding:8px;text-align:center">${tm}:${String(ts).padStart(2,'0')}</td>
+        <td style="padding:8px;text-align:center"><span class="badge badge-${r.pct>=70?'green':r.pct>=40?'yellow':'red'}">${r.pct}%</span></td>
+        <td style="padding:8px;text-align:center"><button onclick="delOneResult(${i})" style="background:none;border:none;cursor:pointer;font-size:1rem;color:var(--red)">✕</button></td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table></div>`;
+}
+
+function delOneResult(i) {
+  let id = results[i].id;
+  if(id) {
+    db.collection('results').doc(id).delete();
+  }
+  results.splice(i, 1);
+  renderAdminResults();
+  showToast('Нәтиже өшірілді');
+}
+
+function addQuestion(){
+  const text=document.getElementById('new-q').value.trim();
+  const a=document.getElementById('opt-a').value.trim();
+  const b=document.getElementById('opt-b').value.trim();
+  const c=document.getElementById('opt-c').value.trim();
+  const d=document.getElementById('opt-d').value.trim();
+  const correct=parseInt(document.getElementById('correct-opt').value);
+  if(!text||!a||!b||!c||!d){showToast('Барлық өрістерді толтырыңыз!','red');return;}
+  if(!allQuestions[adminClass])allQuestions[adminClass]=[];
+  allQuestions[adminClass].push({text,options:[a,b,c,d],correct});
+  saveQ();renderAdminQList();renderClsOverview();updateAdmClsCount();previewTimer();
+  document.getElementById('new-q').value='';
+  ['opt-a','opt-b','opt-c','opt-d'].forEach(id=>document.getElementById(id).value='');
+  showToast(adminClass+'-сынып: сұрақ қосылды!');
+}
+
+function delQ(i){
+  allQuestions[adminClass].splice(i, 1);
+  localStorage.setItem('bt_q', JSON.stringify(allQuestions));
+  renderAdminQList();
+  renderClsOverview();
+  updateAdmClsCount();
+  previewTimer();
+  showToast('Сұрақ өшірілді');
+}
+
+function clearClassQ(){
+  const count = allQuestions[adminClass]?.length || 0;
+  if (count === 0) { showToast('Сұрақтар жоқ', 'red'); return; }
+  // Inline confirmation - no confirm() dialog
+  const btn = document.getElementById('clear-q-btn');
+  if (!btn) return;
+  if (btn.dataset.confirm === '1') {
+    // Second click = confirmed
+    btn.dataset.confirm = '0';
+    btn.textContent = '🗑 Тазалау';
+    btn.style.background = '';
+    allQuestions[adminClass] = [];
+    localStorage.setItem('bt_q', JSON.stringify(allQuestions));
+    renderAdminQList();
+    renderClsOverview();
+    updateAdmClsCount();
+    previewTimer();
+    showToast(adminClass + '-сынып тазаланды ✓');
+  } else {
+    // First click = ask
+    btn.dataset.confirm = '1';
+    btn.textContent = '⚠️ Растау үшін қайта басыңыз';
+    btn.style.background = 'var(--orange)';
+    setTimeout(() => {
+      btn.dataset.confirm = '0';
+      btn.textContent = '🗑 Тазалау';
+      btn.style.background = '';
+    }, 3000);
+  }
+}
+
+function clearResults(){
+  const count = results.length;
+  if (count === 0) { showToast('Нәтижелер жоқ', 'red'); return; }
+  const btn = document.getElementById('clear-res-btn');
+  if (!btn) return;
+  if (btn.dataset.confirm === '1') {
+    btn.dataset.confirm = '0';
+    btn.textContent = '🗑 Тазалау';
+    btn.style.background = '';
+    db.collection('results').get().then(snap => {
+      snap.forEach(doc => doc.ref.delete());
+    });
+    results = [];
+    renderAdminResults();
+    const rw = document.getElementById('recent-wrap');
+    if (rw) rw.style.display = 'none';
+    showToast('Барлық нәтижелер өшірілді ✓');
+  } else {
+    btn.dataset.confirm = '1';
+    btn.textContent = '⚠️ Растау үшін қайта басыңыз';
+    btn.style.background = 'var(--orange)';
+    setTimeout(() => {
+      btn.dataset.confirm = '0';
+      btn.textContent = '🗑 Тазалау';
+      btn.style.background = '';
+    }, 3000);
+  }
+}
+
+function saveQ(){localStorage.setItem('bt_q',JSON.stringify(allQuestions));}
+
+// ===== SECTIONS — NEW SYSTEM =====
+// sections[cls] = [{id, name, secPerQ}]
+// allQuestions[cls][i].sectionId = id  (direct assignment per question)
+
+function saveSections(){localStorage.setItem('bt_sections',JSON.stringify(sections));}
+
+var qlistFilter = 'all';
+
+function renderAdminSections(){
+  const el = document.getElementById('sections-list');
+  if(!el) return;
+  const secs = sections[adminClass]||[];
+  const qs   = allQuestions[adminClass]||[];
+  const bulk = document.getElementById('bulk-assign-btn');
+  if(bulk) bulk.style.display = secs.length?'inline-flex':'none';
+
+  if(!secs.length){
+    el.innerHTML='<div style="background:rgba(245,158,11,.07);border:1.5px solid rgba(245,158,11,.2);border-radius:10px;padding:12px 16px;font-size:.83rem;color:var(--muted);margin-bottom:8px">📌 Бөлім жоқ — төменде жаңа бөлім қосыңыз</div>';
+    renderQListFilter(); return;
+  }
+  el.innerHTML = secs.map(s=>{
+    const cnt = qs.filter(q=>q.sectionId===s.id).length;
+    const estMin = Math.ceil(cnt*s.secPerQ/60);
+    return `<div style="display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:6px">
+      <div style="width:10px;height:36px;border-radius:4px;background:var(--accent);flex-shrink:0"></div>
+      <div style="flex:1">
+        <div style="font-weight:700;font-size:.9rem">${s.name}</div>
+        <div style="font-size:.75rem;color:var(--muted)">${cnt} сұрақ • ⏱ ${s.secPerQ} сек/сұрақ • ~${estMin} мин</div>
+      </div>
+      <button onclick="editSection('${s.id}')" class="btn btn-ghost btn-sm">✏️</button>
+      <button onclick="delSection('${s.id}')" class="btn btn-red btn-sm">✕</button>
+    </div>`;
+  }).join('');
+  renderQListFilter();
+}
+
+function renderQListFilter(){
+  const el = document.getElementById('qlist-filter');
+  if(!el) return;
+  const secs = sections[adminClass]||[];
+  const qs   = allQuestions[adminClass]||[];
+  if(!secs.length){el.innerHTML='';return;}
+  const noneCount = qs.filter(q=>!q.sectionId).length;
+  el.innerHTML = [
+    `<button class="atab ${qlistFilter==='all'?'active':''}" onclick="setQFilter('all',this)">Барлығы (${qs.length})</button>`,
+    `<button class="atab ${qlistFilter==='none'?'active':''}" onclick="setQFilter('none',this)" style="${noneCount>0?'border-color:var(--orange);color:var(--orange)':''}">📭 Бөлімсіз (${noneCount})</button>`,
+    ...secs.map(s=>{
+      const cnt = qs.filter(q=>q.sectionId===s.id).length;
+      return `<button class="atab ${qlistFilter===s.id?'active':''}" onclick="setQFilter('${s.id}',this)">📂 ${s.name} (${cnt})</button>`;
+    })
+  ].join('');
+}
+
+function setQFilter(f, btn){
+  qlistFilter = f;
+  document.querySelectorAll('#qlist-filter .atab').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderAdminQList();
+}
+
+function addSection(){
+  const name = document.getElementById('new-section-name').value.trim();
+  const sec  = parseInt(document.getElementById('new-section-sec').value)||30;
+  const err  = document.getElementById('section-add-err');
+  if(!name){err.textContent='Бөлімге ат беріңіз!';return;}
+  if(sec<5){err.textContent='Уақыт кемінде 5 сек болуы керек!';return;}
+  if(!sections[adminClass]) sections[adminClass]=[];
+  const id = 'sec_'+Date.now();
+  sections[adminClass].push({id, name, secPerQ:sec});
+  saveSections();
+  document.getElementById('new-section-name').value='';
+  err.textContent='';
+  renderAdminSections();
+  showToast('«'+name+'» бөлімі қосылды!');
+}
+
+function delSection(id){
+  if(!sections[adminClass]) return;
+  const sname = (sections[adminClass].find(s=>s.id===id)||{}).name||'';
+  sections[adminClass] = sections[adminClass].filter(s=>s.id!==id);
+  (allQuestions[adminClass]||[]).forEach(q=>{if(q.sectionId===id) delete q.sectionId;});
+  saveSections(); saveQ();
+  renderAdminSections(); renderAdminQList();
+  showToast('«'+sname+'» өшірілді');
+}
+
+function editSection(id){
+  const secs = sections[adminClass]||[];
+  const s = secs.find(x=>x.id===id);
+  if(!s) return;
+  const newName = prompt('Бөлім аты:', s.name);
+  if(newName===null) return;
+  const newSec  = parseInt(prompt('Секунд / сұрақ:', s.secPerQ));
+  if(isNaN(newSec)||newSec<5){showToast('Қате уақыт (кемінде 5)','red');return;}
+  s.name = newName.trim()||s.name;
+  s.secPerQ = newSec;
+  saveSections(); renderAdminSections(); renderAdminQList();
+  showToast('Бөлім жаңартылды');
+}
+
+function assignQToSection(qIdx, sectionId){
+  const qs = allQuestions[adminClass]||[];
+  if(!qs[qIdx]) return;
+  if(sectionId==='__none__') delete qs[qIdx].sectionId;
+  else qs[qIdx].sectionId = sectionId;
+  saveQ(); renderAdminSections(); renderAdminQList();
+}
+
+function assignAllToSection(){
+  const secs = sections[adminClass]||[];
+  const qs   = allQuestions[adminClass]||[];
+  if(!secs.length){showToast('Алдымен бөлім қосыңыз!','red');return;}
+  const unassigned = qs.filter(q=>!q.sectionId).length;
+  if(!unassigned){showToast('Барлық сұрақ бекітілген','red');return;}
+  const opts = secs.map((s,i)=>`${i+1}. ${s.name}`).join('\n');
+  const choice = parseInt(prompt(`${unassigned} бөлімсіз сұрақты қай бөлімге бекіту?\n\n${opts}`));
+  if(isNaN(choice)||choice<1||choice>secs.length) return;
+  const sid = secs[choice-1].id;
+  qs.forEach(q=>{if(!q.sectionId) q.sectionId=sid;});
+  saveQ(); renderAdminSections(); renderAdminQList();
+  showToast(`${unassigned} сұрақ «${secs[choice-1].name}» бөліміне бекітілді!`);
+}
+
+// ===== IMPORT =====
+function parseImport(){
+  const text=document.getElementById('import-text').value.trim();
+  if(!text){showToast('Мәтін енгізіңіз!','red');return;}
+  const parsed=parseText(text);
+  if(!parsed.length){document.getElementById('import-status').innerHTML='<span style="color:var(--red)">⚠️ Сұрақтар табылмады. Форматты тексеріңіз.</span>';return;}
+  if(!allQuestions[adminClass])allQuestions[adminClass]=[];
+  allQuestions[adminClass].push(...parsed);
+  saveQ();renderAdminQList();renderClsOverview();updateAdmClsCount();previewTimer();
+  document.getElementById('import-text').value='';
+  document.getElementById('import-status').innerHTML=`<span style="color:var(--green)">✅ ${parsed.length} сұрақ ${adminClass}-сыныпқа қосылды!</span>`;
+  showToast(`${parsed.length} сұрақ қосылды!`);
+}
+
+function parseText(text){
+  const lines=text.split('\n').map(l=>l.trim()).filter(l=>l);
+  const parsed=[];let i=0;
+  while(i<lines.length){
+    const qm=lines[i].match(/^(\d+)[.)]\s*(.+)/);if(!qm){i++;continue;}
+    const qt=qm[2];i++;const options=[];let correct=0;
+    while(i<lines.length&&options.length<4){
+      const om=lines[i].match(/^[ABCDabcd][.)]\s*(.+)/);if(om){options.push(om[1]);i++;}else break;
+    }
+    if(i<lines.length){
+      const am=lines[i].match(/[Жжjа][а-яА-Яa-zA-Z]*[:\s]+([ABCDabcd])/i)||lines[i].match(/^([ABCDabcd])$/i);
+      if(am){const l=(am[1]||am[0]).toUpperCase();correct=Math.max(0,['A','B','C','D'].indexOf(l));i++;}
+    }
+    if(qt&&options.length>=2){while(options.length<4)options.push('-');parsed.push({text:qt,options,correct});}
+  }
+  return parsed;
+}
+
+function loadSample(){
+  document.getElementById('import-text').value=`1. Қазақстанның астанасы қай қала?
+A) Алматы
+B) Астана
+C) Шымкент
+D) Атырау
+Жауап: B
+
+2. 7 × 8 = ?
+A) 54
+B) 56
+C) 48
+D) 64
+Жауап: B
+
+3. Жер шарының формасы қандай?
+A) Жазық
+B) Шаршы
+C) Шар тәрізді
+D) Цилиндр
+Жауап: C`;
+}
+
+// ===== EXPORT — STUDENT FILE =====
+function exportStudentFile(){
+  const totalQ=CLASSES.reduce((s,c)=>s+(allQuestions[c]?.length||0),0);
+  if(!totalQ){showToast('Алдымен сұрақ қосыңыз!','red');return;}
+
+  let out = document.documentElement.outerHTML;
+
+  // Replace BAKED_QUESTIONS with current questions
+  out = out.replace(
+    /var BAKED_QUESTIONS\s*=\s*\{[\s\S]*?\};\s*\/\//,
+    'var BAKED_QUESTIONS = ' + JSON.stringify(allQuestions) + '; //'
+  );
+  // Replace BAKED_SETTINGS
+  out = out.replace(
+    /var BAKED_SETTINGS\s*=\s*\{[\s\S]*?\};\s*\/\//,
+    'var BAKED_SETTINGS = ' + JSON.stringify(settings) + '; //'
+  );
+  // Replace BAKED_SECTIONS
+  out = out.replace(
+    /var BAKED_SECTIONS\s*=\s*\{[\s\S]*?\};\s*\/\//,
+    'var BAKED_SECTIONS = ' + JSON.stringify(sections) + '; //'
+  );
+  // Set IS_STUDENT_FILE = true so admin panel is hidden
+  out = out.replace(
+    /var IS_STUDENT_FILE\s*=\s*false;/,
+    'var IS_STUDENT_FILE = true;'
+  );
+
+  const blob = new Blob([out], {type:'text/html;charset=utf-8'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = 'BilimTest_Oqushi_' + new Date().toISOString().slice(0,10) + '.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  document.getElementById('export-status').innerHTML =
+    `<span style="color:var(--green)">✅ Файл жасалды! ${totalQ} сұрақ, ${CLASSES.filter(c=>allQuestions[c]?.length>0).length} сынып қамтылды.<br>
+    📁 <strong>BilimTest_Oqushi_*.html</strong> файлын оқушыларға беріңіз — ашқанда тесттер дайын, Админ панелі болмайды.</span>`;
+  showToast('Оқушы файлы жасалды!');
+}
+
+// ===== UTILS =====
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+
+function showToast(msg,type='green'){
+  const t=document.getElementById('toast');
+  t.textContent=(type==='red'?'❌ ':'✅ ')+msg;
+  t.style.background=type==='red'?'var(--red)':'var(--green)';
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ===== INIT =====
+// Hide admin nav in student mode
+if (window._studentMode) {
+  const ntAdmin = document.getElementById('nt-admin');
+  const bnAdmin = document.getElementById('bn-admin');
+  if (ntAdmin) ntAdmin.style.display = 'none';
+  if (bnAdmin) bnAdmin.style.display = 'none';
+  // Hide admin page completely, show home
+  const adminPage = document.getElementById('page-admin');
+  if(adminPage) adminPage.style.display = 'none';
+  showPage('home');
+} else {
+  // Admin file: show login form, hide panel by default
+  document.getElementById('admin-login').style.display = 'block';
+  document.getElementById('admin-panel').style.display = 'none';
+  showPage('admin');
+}
+updateHome();
+</script>
+
+
+</body></html>
